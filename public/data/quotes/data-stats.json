@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-11-30T21:02:11.541Z",
+  "remittanceQuotes": {
+    "providers": [
+      {
+        "id": "wise",
+        "name": "Wise",
+        "quotes": 323,
+        "corridors": 10,
+        "amounts": [
+          10,
+          50,
+          100,
+          200,
+          500,
+          1000,
+          5000,
+          10000
+        ],
+        "options": 9,
+        "generatedAt": "2026-11-30T08:03:37.815Z"
+      },
+      {
+        "id": "western_union",
+        "name": "Western Union",
+        "quotes": 1199,
+        "corridors": 10,
+        "amounts": [
+          1,
+          10,
+          50,
+          100,
+          200,
+          500,
+          1000,
+          5000,
+          10000
+        ],
+        "options": 20,
+        "generatedAt": "2026-11-30T08:03:37.855Z"
+      }
+    ],
+    "quotes": 1522,
+    "payInMethods": 4,
+    "payOutMethods": 5
+  },
+  "history": {
+    "fx": {
+      "rows": 46856,
+      "snapshots": 20262,
+      "firstTs": "2026-07-22T21:08:04.907Z",
+      "lastTs": "2026-11-30T20:08:31.109Z"
+    },
+    "networkFees": {
+      "rows": 40277,
+      "snapshots": 1763,
+      "firstTs": "2026-08-14T04:27:20.433Z",
+      "lastTs": "2026-11-30T20:08:31.776Z"
+    },
+    "remittance": {
+      "rows": 58347,
+      "snapshots": 32,
+      "firstTs": "2026-07-27T09:03:38.407Z",
+      "lastTs": "2026-11-30T08:04:46.036Z"
+    }
+  }
+}

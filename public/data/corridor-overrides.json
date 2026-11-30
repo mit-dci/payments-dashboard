@@ -1,0 +1,4217 @@
+{
+  "US-MX": {
+    "_source": "World Bank Remittance Prices, USA→MX. Tiers: <$500 uses $200 reference row, $500+ uses $500 reference row. Crypto off-ramp: Bitso (ETH/USDC → MXN via SPEI). Trading fees from bitso.com/fees/transactions.",
+    "bitcoin_ach_buy_sell": {
+      "offRampFeePercent": {
+        "min": 0.6,
+        "max": 0.78,
+        "value": 0.78
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bitcoin_card_route": {
+      "offRampFeePercent": {
+        "min": 0.6,
+        "max": 0.78,
+        "value": 0.78
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "ethereum_ach_buy_sell": {
+      "offRampFeePercent": {
+        "min": 0.6,
+        "max": 0.78,
+        "value": 0.78
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "ethereum_card_route": {
+      "offRampFeePercent": {
+        "min": 0.6,
+        "max": 0.78,
+        "value": 0.78
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdc_base_ach": {
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-MXN" },
+      "offRampFeePercent": {
+        "min": 0.6,
+        "max": 0.78,
+        "value": 0.78
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdc_base_card": {
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-MXN" },
+      "offRampFeePercent": {
+        "min": 0.6,
+        "max": 0.78,
+        "value": 0.78
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdt_eth_ach": {
+      "_name": "USDT (Polygon, ACH)",
+      "_networkFeeSource": { "chain": "polygon" },
+      "networkFeeUSD": { "min": 0.02, "max": 0.02, "value": 0.02 },
+      "_providerFlow": { "network": "USDT on Polygon" },
+      "_speedBreakdown": { "network": "~10 sec (Polygon)" },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-MXN" },
+      "offRampFeePercent": {
+        "min": 0.6,
+        "max": 0.78,
+        "value": 0.78
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdt_eth_card": {
+      "_name": "USDT (Polygon, Card)",
+      "_networkFeeSource": { "chain": "polygon" },
+      "networkFeeUSD": { "min": 0.02, "max": 0.02, "value": 0.02 },
+      "_providerFlow": { "network": "USDT on Polygon" },
+      "_speedBreakdown": { "network": "~10 sec (Polygon)" },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-MXN" },
+      "offRampFeePercent": {
+        "min": 0.6,
+        "max": 0.78,
+        "value": 0.78
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "wise": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Mexico",
+      "sendFeeUSD": {
+        "min": 0.856,
+        "max": 1.1581,
+        "value": 1.007
+      },
+      "sendFeePercent": {
+        "min": 0.6177,
+        "max": 0.8357,
+        "value": 0.7267
+      },
+      "fxSpreadPercent": {
+        "min": 0.0255,
+        "max": 0.0345,
+        "value": 0.03
+      }
+    },
+    "wise_debit": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Mexico",
+      "sendFeeUSD": {
+        "min": 0.856,
+        "max": 1.1581,
+        "value": 1.007
+      },
+      "sendFeePercent": {
+        "min": 1.5187,
+        "max": 2.0547,
+        "value": 1.7867
+      },
+      "fxSpreadPercent": {
+        "min": 0.0255,
+        "max": 0.0345,
+        "value": 0.03
+      }
+    },
+    "wise_credit": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Mexico",
+      "sendFeeUSD": {
+        "min": 0.85,
+        "max": 1.15,
+        "value": 1.0
+      },
+      "sendFeePercent": {
+        "min": 5.6865,
+        "max": 7.6935,
+        "value": 6.69
+      },
+      "fxSpreadPercent": {
+        "min": 0.0255,
+        "max": 0.0345,
+        "value": 0.03
+      }
+    },
+    "western_union": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Mexico",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 3.3915,
+            "max": 4.5885,
+            "value": 3.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.615,
+            "max": 2.185,
+            "value": 1.9
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.139,
+            "max": 1.541,
+            "value": 1.34
+          }
+        ]
+      }
+    },
+    "western_union_debit_bank": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Mexico",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 6.7915,
+            "max": 9.1885,
+            "value": 7.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 14.4415,
+            "max": 19.5385,
+            "value": 16.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.615,
+            "max": 2.185,
+            "value": 1.9
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.139,
+            "max": 1.541,
+            "value": 1.34
+          }
+        ]
+      }
+    },
+    "western_union_credit_bank": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Mexico",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 6.7915,
+            "max": 9.1885,
+            "value": 7.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 14.4415,
+            "max": 19.5385,
+            "value": 16.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.615,
+            "max": 2.185,
+            "value": 1.9
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.139,
+            "max": 1.541,
+            "value": 1.34
+          }
+        ]
+      }
+    },
+    "western_union_debit_cash": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Mexico",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 8.4915,
+            "max": 11.4885,
+            "value": 9.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 16.9915,
+            "max": 22.9885,
+            "value": 19.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.615,
+            "max": 2.185,
+            "value": 1.9
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.139,
+            "max": 1.541,
+            "value": 1.34
+          }
+        ]
+      }
+    },
+    "western_union_credit_cash": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Mexico",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 8.4915,
+            "max": 11.4885,
+            "value": 9.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 16.9915,
+            "max": 22.9885,
+            "value": 19.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.615,
+            "max": 2.185,
+            "value": 1.9
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.139,
+            "max": 1.541,
+            "value": 1.34
+          }
+        ]
+      }
+    },
+    "western_union_cash_cash": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Mexico",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 3.3915,
+            "max": 4.5885,
+            "value": 3.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 2.465,
+            "max": 3.335,
+            "value": 2.9
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.9975,
+            "max": 2.7025,
+            "value": 2.35
+          }
+        ]
+      }
+    }
+  },
+  "US-IN": {
+    "_source": "World Bank Remittance Prices, USA→IN. Tiers: <$500 uses $200 reference row, $500+ uses $500 reference row. Crypto off-ramp: CoinDCX (USDC/USDT/ETH/BTC → INR via IMPS/NEFT/UPI). Fees: 0.50% spot trade (Regular 1 tier, maker = taker; coindcx.com/vip via Wayback 2026-03-03) + 18% GST on the trading fee + 1% TDS on gross sale value (s.194S, renumbered s.393 under the Income-tax Act 2025 from 1 Apr 2026) = 1.59% total off-ramp cost. TDS is withheld at sale and claimable when filing, but is counted here because the recipient loses it at transfer time. INR withdrawal free (₹100 min, api.coindcx.com/api/v1/currencies). CoinDCX accepts USDC on ERC-20/BEP-20 only, so USDC routes go over Ethereum. Live stablecoin INR rates now use the best bids in CoinDCX's public USDC-INR and USDT-INR order books.",
+    "_exclude": [
+      "western_union_cash_cash"
+    ],
+    "ethereum_network_only": {
+      "_fxConversionPoint": "At CoinDCX (ETH/INR)",
+      "_providerFlow": {
+        "network": "ETH Mainnet",
+        "offRamp": "CoinDCX",
+        "settlement": "UPI / IMPS"
+      },
+      "_speedBreakdown": {
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~5–30 min (UPI/IMPS)"
+      },
+      "offRampFeePercent": {
+        "min": 1.59,
+        "max": 1.59,
+        "value": 1.59
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "ethereum_ach_buy_sell": {
+      "_fxConversionPoint": "At CoinDCX (ETH/INR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "ETH on Mainnet",
+        "offRamp": "CoinDCX",
+        "settlement": "UPI / IMPS"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~5–30 min (UPI/IMPS)"
+      },
+      "offRampFeePercent": {
+        "min": 1.59,
+        "max": 1.59,
+        "value": 1.59
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "ethereum_card_route": {
+      "_fxConversionPoint": "At CoinDCX (ETH/INR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "ETH on Mainnet",
+        "offRamp": "CoinDCX",
+        "settlement": "UPI / IMPS"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~5–30 min (UPI/IMPS)"
+      },
+      "offRampFeePercent": {
+        "min": 1.59,
+        "max": 1.59,
+        "value": 1.59
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdc_base_ach": {
+      "_networkFeeSource": { "chain": "ethereum" },
+      "_fxConversionPoint": "At CoinDCX (USDC/INR)",
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-INR" },
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDC on Ethereum",
+        "offRamp": "CoinDCX",
+        "settlement": "UPI / IMPS"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~3 min (ERC-20)",
+        "offRamp": "~5–30 min (UPI/IMPS)"
+      },
+      "offRampFeePercent": {
+        "min": 1.59,
+        "max": 1.59,
+        "value": 1.59
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      },
+      "networkFeeUSD": {
+        "min": 0.02,
+        "max": 0.33,
+        "value": 0.33
+      }
+    },
+    "usdc_base_card": {
+      "_networkFeeSource": { "chain": "ethereum" },
+      "_fxConversionPoint": "At CoinDCX (USDC/INR)",
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-INR" },
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDC on Ethereum",
+        "offRamp": "CoinDCX",
+        "settlement": "UPI / IMPS"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~3 min (ERC-20)",
+        "offRamp": "~5–30 min (UPI/IMPS)"
+      },
+      "offRampFeePercent": {
+        "min": 1.59,
+        "max": 1.59,
+        "value": 1.59
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      },
+      "networkFeeUSD": {
+        "min": 0.02,
+        "max": 0.33,
+        "value": 0.33
+      }
+    },
+    "usdt_eth_ach": {
+      "_fxConversionPoint": "At CoinDCX (USDT/INR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDT on Ethereum",
+        "offRamp": "CoinDCX",
+        "settlement": "UPI / IMPS"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~29 min (Coinbase send on Ethereum)",
+        "offRamp": "~5–30 min (UPI/IMPS)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-INR" },
+      "offRampFeePercent": {
+        "min": 1.59,
+        "max": 1.59,
+        "value": 1.59
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdt_eth_card": {
+      "_fxConversionPoint": "At CoinDCX (USDT/INR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDT on Ethereum",
+        "offRamp": "CoinDCX",
+        "settlement": "UPI / IMPS"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~29 min (Coinbase send on Ethereum)",
+        "offRamp": "~5–30 min (UPI/IMPS)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-INR" },
+      "offRampFeePercent": {
+        "min": 1.59,
+        "max": 1.59,
+        "value": 1.59
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bitcoin_ach_buy_sell": {
+      "_fxConversionPoint": "At CoinDCX (BTC/INR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "BTC on Mainnet",
+        "offRamp": "CoinDCX",
+        "settlement": "UPI / IMPS"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "~5–30 min (UPI/IMPS)"
+      },
+      "offRampFeePercent": {
+        "min": 1.59,
+        "max": 1.59,
+        "value": 1.59
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bitcoin_card_route": {
+      "_fxConversionPoint": "At CoinDCX (BTC/INR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "BTC on Mainnet",
+        "offRamp": "CoinDCX",
+        "settlement": "UPI / IMPS"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "~5–30 min (UPI/IMPS)"
+      },
+      "offRampFeePercent": {
+        "min": 1.59,
+        "max": 1.59,
+        "value": 1.59
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "wise": {
+      "sendFeeUSD": {
+        "min": 0.8985,
+        "max": 1.2155,
+        "value": 1.057
+      },
+      "sendFeePercent": {
+        "min": 0.533,
+        "max": 0.7211,
+        "value": 0.627
+      },
+      "fxSpreadPercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "wise_debit": {
+      "sendFeeUSD": {
+        "min": 0.9095,
+        "max": 1.2305,
+        "value": 1.07
+      },
+      "sendFeePercent": {
+        "min": 1.434,
+        "max": 1.9401,
+        "value": 1.687
+      },
+      "fxSpreadPercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "wise_credit": {
+      "sendFeeUSD": {
+        "min": 0.901,
+        "max": 1.219,
+        "value": 1.06
+      },
+      "sendFeePercent": {
+        "min": 5.6075,
+        "max": 7.5866,
+        "value": 6.597
+      },
+      "fxSpreadPercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "western_union_bank_bank": {
+      "sendFeeUSD": {
+        "min": 0.8415,
+        "max": 1.1385,
+        "value": 0.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 0.578,
+            "max": 0.782,
+            "value": 0.68
+          },
+          {
+            "maxAmount": 1000,
+            "min": 0.493,
+            "max": 0.667,
+            "value": 0.58
+          }
+        ]
+      }
+    },
+    "western_union": {
+      "sendFeeUSD": {
+        "min": 4.2415,
+        "max": 5.7385,
+        "value": 4.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.1305,
+        "max": 1.5295,
+        "value": 1.33
+      }
+    },
+    "western_union_debit_bank": {
+      "sendFeeUSD": {
+        "min": 1.6915,
+        "max": 2.2885,
+        "value": 1.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.258,
+        "max": 1.702,
+        "value": 1.48
+      }
+    },
+    "western_union_credit_bank": {
+      "sendFeeUSD": {
+        "min": 1.6915,
+        "max": 2.2885,
+        "value": 1.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.258,
+        "max": 1.702,
+        "value": 1.48
+      }
+    },
+    "western_union_debit_cash": {
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 5.9415,
+            "max": 8.0385,
+            "value": 6.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.1305,
+        "max": 1.5295,
+        "value": 1.33
+      }
+    },
+    "western_union_credit_cash": {
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 18.2665,
+            "max": 24.7135,
+            "value": 21.49
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.1305,
+        "max": 1.5295,
+        "value": 1.33
+      }
+    },
+    "western_union_cash_cash": {
+      "sendFeeUSD": {
+        "min": 6.8,
+        "max": 9.2,
+        "value": 8.0
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.1475,
+        "max": 1.5525,
+        "value": 1.35
+      }
+    },
+    "bank_wire_international": {
+      "_source": "India-specific adjustment: INR FX spread sits at upper end of SWIFT range (4–6%); Indian bank incoming SWIFT fee typically ₹400–₹1,500 (~$5–$18). Base send fee range ($25–$55) unchanged.",
+      "fxSpreadPercent": {
+        "min": 4,
+        "max": 6,
+        "value": 5
+      },
+      "receiveFeeUSD": {
+        "min": 5,
+        "max": 15,
+        "value": 10
+      }
+    },
+    "paypal_international": {
+      "_source": "PayPal fee schedule 2025. India-specific: recipients pay ~4.4% incoming international fee; bank account deposits only (PayPal halted mobile wallet payouts to India per RBI rules).",
+      "fxSpreadPercent": {
+        "min": 3.5,
+        "max": 4.5,
+        "value": 4.0
+      },
+      "additionalFeesPercent": {
+        "min": 4.4,
+        "max": 4.4,
+        "value": 4.4,
+        "description": "India recipient fee (~4.4% charged by PayPal to recipient)"
+      }
+    }
+  },
+  "US-TR": {
+    "_source": "World Bank Remittance Prices + Monito/Wise live rates, USA→TR. Crypto off-ramp: BtcTurk. Spot trading: 0.12% maker / 0.24% taker on crypto/TRY pairs at the base tier (0–5M TRY 30-day volume); BtcTurk Kripto and the former PRO now share one schedule (kripto.btcturk.com/yardim/komisyonlar, read 2026-10-01). TRY bank withdrawal via FAST (instant) or EFT (1–2 hrs) to partner banks: free (₺0). USDC deposits: ERC-20, Solana, Avalanche C-Chain only (no Base), so USDC routes go over Solana. Source: https://bilgiplatformu.btcturk.com/btcturk-kripto/btcturk-hesabiniz-ile-7-24-turk-lirasi-yatirma-ve-cekme-islemleri-ucretsiz/. Live stablecoin TRY rates now use the best bids in BtcTurk's public USDC-TRY and USDT-TRY order books. Note: Turkey's stablecoin premium varies dramatically with TRY stress — typically 5–15% during currency crisis events, ~0.3–1% during calm periods.",
+    "wise": {
+      "fxSpreadPercent": {
+        "min": 0.0937,
+        "max": 0.1267,
+        "value": 0.1102
+      },
+      "sendFeeUSD": {
+        "min": 7.2514,
+        "max": 9.8108,
+        "value": 8.5311
+      },
+      "sendFeePercent": {
+        "min": 0.2456,
+        "max": 0.3322,
+        "value": 0.2889
+      }
+    },
+    "western_union": {
+      "fxSpreadPercent": {
+        "min": 1.6493,
+        "max": 2.2313,
+        "value": 1.9403
+      },
+      "sendFeeUSD": {
+        "min": 1.6915,
+        "max": 2.2885,
+        "value": 1.99
+      }
+    },
+    "usdc_base_ach": {
+      "_fxConversionPoint": "At BtcTurk (USDC/TRY)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDC on Solana",
+        "offRamp": "BtcTurk",
+        "settlement": "Bank Transfer (FAST/EFT)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "< 1 min (Solana)",
+        "offRamp": "~10 min (FAST) – 2 hrs (EFT)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-TRY" },
+      "offRampFeePercent": {
+        "min": 0.12,
+        "max": 0.24,
+        "value": 0.24
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "usdc_base_card": {
+      "_fxConversionPoint": "At BtcTurk (USDC/TRY)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDC on Solana",
+        "offRamp": "BtcTurk",
+        "settlement": "Bank Transfer (FAST/EFT)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "< 1 min (Solana)",
+        "offRamp": "~10 min (FAST) – 2 hrs (EFT)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-TRY" },
+      "offRampFeePercent": {
+        "min": 0.12,
+        "max": 0.24,
+        "value": 0.24
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "usdt_eth_ach": {
+      "_fxConversionPoint": "At BtcTurk (USDT/TRY)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDT on Ethereum",
+        "offRamp": "BtcTurk",
+        "settlement": "Bank Transfer (FAST/EFT)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~29 min (Coinbase send on Ethereum)",
+        "offRamp": "~10 min (FAST) – 2 hrs (EFT)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-TRY" },
+      "offRampFeePercent": {
+        "min": 0.12,
+        "max": 0.24,
+        "value": 0.24
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "usdt_eth_card": {
+      "_fxConversionPoint": "At BtcTurk (USDT/TRY)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDT on Ethereum",
+        "offRamp": "BtcTurk",
+        "settlement": "Bank Transfer (FAST/EFT)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~29 min (Coinbase send on Ethereum)",
+        "offRamp": "~10 min (FAST) – 2 hrs (EFT)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-TRY" },
+      "offRampFeePercent": {
+        "min": 0.12,
+        "max": 0.24,
+        "value": 0.24
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "bitcoin_ach_buy_sell": {
+      "_fxConversionPoint": "At BtcTurk (BTC/TRY)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "BTC on Mainnet",
+        "offRamp": "BtcTurk",
+        "settlement": "Bank Transfer (FAST/EFT)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "~10 min (FAST) – 2 hrs (EFT)"
+      },
+      "offRampFeePercent": {
+        "min": 0.12,
+        "max": 0.24,
+        "value": 0.24
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "bitcoin_card_route": {
+      "_fxConversionPoint": "At BtcTurk (BTC/TRY)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "BTC on Mainnet",
+        "offRamp": "BtcTurk",
+        "settlement": "Bank Transfer (FAST/EFT)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "~10 min (FAST) – 2 hrs (EFT)"
+      },
+      "offRampFeePercent": {
+        "min": 0.12,
+        "max": 0.24,
+        "value": 0.24
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "ethereum_ach_buy_sell": {
+      "_fxConversionPoint": "At BtcTurk (ETH/TRY)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "ETH on Mainnet",
+        "offRamp": "BtcTurk",
+        "settlement": "Bank Transfer (FAST/EFT)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~10 min (FAST) – 2 hrs (EFT)"
+      },
+      "offRampFeePercent": {
+        "min": 0.12,
+        "max": 0.24,
+        "value": 0.24
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "ethereum_card_route": {
+      "_fxConversionPoint": "At BtcTurk (ETH/TRY)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "ETH on Mainnet",
+        "offRamp": "BtcTurk",
+        "settlement": "Bank Transfer (FAST/EFT)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~10 min (FAST) – 2 hrs (EFT)"
+      },
+      "offRampFeePercent": {
+        "min": 0.12,
+        "max": 0.24,
+        "value": 0.24
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    }
+  },
+  "US-GT": {
+    "_source": "Remittance providers: World Bank Remittance Prices USA→GT ($200/$500 rows). WU bank+cash methods: Monito.com ($500/$1000 rows). Regular fees only, no promos. Crypto: network-only routes only (no GTQ spot exchange available; BTC/ETH/USDC legal to receive per Guatemala law, SIB bill 6538 pending).",
+    "_exclude": [],
+    "bank_wire_international": {
+      "fxSpreadPercent": {
+        "min": 3,
+        "max": 6,
+        "value": 4.5
+      },
+      "sendFeeUSD": {
+        "min": 25,
+        "max": 50,
+        "value": 35
+      }
+    },
+    "western_union_cash_cash": {
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "min": 6.8,
+        "max": 9.2,
+        "value": 8.0
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 0.8755,
+        "max": 1.1845,
+        "value": 1.03
+      }
+    },
+    "western_union": {
+      "_name": "WU · Bank → Cash",
+      "_speed": "1–4 days",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 5.0915,
+            "max": 6.8885,
+            "value": 5.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.5785,
+            "max": 2.1356,
+            "value": 1.857
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.5734,
+            "max": 2.1287,
+            "value": 1.851
+          }
+        ]
+      }
+    },
+    "western_union_debit_cash": {
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 5.0915,
+            "max": 6.8885,
+            "value": 5.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.5785,
+            "max": 2.1356,
+            "value": 1.857
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.5734,
+            "max": 2.1287,
+            "value": 1.851
+          }
+        ]
+      }
+    },
+    "western_union_credit_cash": {
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 16.9915,
+            "max": 22.9885,
+            "value": 19.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 30.5915,
+            "max": 41.3885,
+            "value": 35.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.5785,
+            "max": 2.1356,
+            "value": 1.857
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.5734,
+            "max": 2.1287,
+            "value": 1.851
+          }
+        ]
+      }
+    },
+    "western_union_debit_bank": {
+      "_speed": "1–4 days",
+      "sendFeeUSD": {
+        "min": 1.6915,
+        "max": 2.2885,
+        "value": 1.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.0982,
+            "max": 1.4858,
+            "value": 1.292
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.1059,
+            "max": 1.4962,
+            "value": 1.301
+          }
+        ]
+      }
+    },
+    "western_union_bank_bank": {
+      "_speed": "1–8 days",
+      "sendFeeUSD": {
+        "min": 1.6915,
+        "max": 2.2885,
+        "value": 1.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.0982,
+            "max": 1.4858,
+            "value": 1.292
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.1059,
+            "max": 1.4962,
+            "value": 1.301
+          }
+        ]
+      }
+    },
+    "western_union_credit_bank": {
+      "_speed": "1–4 days",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 14.4415,
+            "max": 19.5385,
+            "value": 16.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 27.1915,
+            "max": 36.7885,
+            "value": 31.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.0982,
+            "max": 1.4858,
+            "value": 1.292
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.1059,
+            "max": 1.4962,
+            "value": 1.301
+          }
+        ]
+      }
+    },
+    "wise": {
+      "_name": "Wise · Bank → Bank",
+      "_speed": "6–8 days",
+      "sendFeeUSD": {
+        "min": 11.3135,
+        "max": 15.3065,
+        "value": 13.31
+      },
+      "sendFeePercent": {
+        "min": 0.6996,
+        "max": 0.9465,
+        "value": 0.823
+      },
+      "fxSpreadPercent": {
+        "min": 0.068,
+        "max": 0.092,
+        "value": 0.08
+      }
+    },
+    "wise_debit": {
+      "_name": "Wise · Debit → Bank",
+      "_speed": "6–8 days",
+      "sendFeeUSD": {
+        "min": 6.171,
+        "max": 8.349,
+        "value": 7.26
+      },
+      "sendFeePercent": {
+        "min": 1.74,
+        "max": 2.354,
+        "value": 2.047
+      },
+      "fxSpreadPercent": {
+        "min": 0.068,
+        "max": 0.092,
+        "value": 0.08
+      }
+    },
+    "wise_credit": {
+      "_name": "Wise · Credit → Bank",
+      "_speed": "6–8 days",
+      "sendFeeUSD": {
+        "min": 6.171,
+        "max": 8.349,
+        "value": 7.26
+      },
+      "sendFeePercent": {
+        "min": 5.893,
+        "max": 7.973,
+        "value": 6.933
+      },
+      "fxSpreadPercent": {
+        "min": 0.06,
+        "max": 0.081,
+        "value": 0.07
+      }
+    },
+    "moneygram_debit": {
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.6915,
+            "max": 2.2885,
+            "value": 1.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 2.465,
+            "max": 3.335,
+            "value": 2.9
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.3362,
+            "max": 1.8078,
+            "value": 1.572
+          },
+          {
+            "maxAmount": 1000,
+            "min": 0.5787,
+            "max": 0.7833,
+            "value": 0.681
+          }
+        ]
+      }
+    },
+    "moneygram_credit": {
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 10.1915,
+            "max": 13.7885,
+            "value": 11.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 19.1165,
+            "max": 25.8635,
+            "value": 22.49
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.4238,
+            "max": 1.9263,
+            "value": 1.675
+          },
+          {
+            "maxAmount": 1000,
+            "min": 0.5738,
+            "max": 0.7763,
+            "value": 0.675
+          }
+        ]
+      }
+    },
+    "usdc_base_ach": {
+      "_fxConversionPoint": "None — recipient holds USDC",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDC on Base",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "< 1 min (Base L2)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdc_base_card": {
+      "_fxConversionPoint": "None — recipient holds USDC",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDC on Base",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "< 1 min (Base L2)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdt_eth_ach": {
+      "_fxConversionPoint": "None — recipient holds USDT",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDT on Ethereum",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~29 min (Coinbase send on Ethereum)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdt_eth_card": {
+      "_fxConversionPoint": "None — recipient holds USDT",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDT on Ethereum",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~29 min (Coinbase send on Ethereum)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bitcoin_ach_buy_sell": {
+      "_fxConversionPoint": "None — recipient holds BTC",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "BTC on Mainnet",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bitcoin_card_route": {
+      "_fxConversionPoint": "None — recipient holds BTC",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "BTC on Mainnet",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "ethereum_ach_buy_sell": {
+      "_fxConversionPoint": "None — recipient holds ETH",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "ETH on Mainnet",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "ethereum_card_route": {
+      "_fxConversionPoint": "None — recipient holds ETH",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "ETH on Mainnet",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "paypal_international": {
+      "_source": "PayPal fee schedule 2025. No Guatemala-specific recipient fee or government remittance tax. Open FX regime — no restrictions on incoming transfers.",
+      "fxSpreadPercent": {
+        "min": 3.0,
+        "max": 4.0,
+        "value": 3.5
+      }
+    }
+  },
+  "US-DO": {
+    "_source": "WU live rates (via Monito). 3 reference amounts: $200, $500, $1000. min=promo (new-user offer: lower fee AND better FX rate), value/max=regular price. Tiers: ≤$499 → $200 ref, $500–$749 → $500 ref, $750–$1000 → $1000 ref. Crypto: network-only routes only (no verified DOP spot exchange with published fees; Binance restricted in DR; BitcoinRD local ATM network, no published off-ramp fee schedule).",
+    "_exclude": [
+      "western_union_bank_bank",
+      "western_union_debit_bank",
+      "western_union_credit_bank"
+    ],
+    "wise": {
+      "_name": "Wise · Bank → Bank",
+      "_speed": "7–9 days",
+      "sendFeeUSD": {
+        "min": 11.31,
+        "max": 15.3,
+        "value": 13.3
+      },
+      "sendFeePercent": {
+        "min": 0.717,
+        "max": 0.97,
+        "value": 0.843
+      },
+      "fxSpreadPercent": {
+        "min": 0.12,
+        "max": 0.21,
+        "value": 0.18
+      }
+    },
+    "wise_debit": {
+      "_name": "Wise · Debit → Bank",
+      "_speed": "6–8 days",
+      "sendFeeUSD": {
+        "min": 6.17,
+        "max": 8.35,
+        "value": 7.26
+      },
+      "sendFeePercent": {
+        "min": 1.755,
+        "max": 2.375,
+        "value": 2.065
+      },
+      "fxSpreadPercent": {
+        "min": 0.12,
+        "max": 0.21,
+        "value": 0.18
+      }
+    },
+    "wise_credit": {
+      "_name": "Wise · Credit → Bank",
+      "_speed": "6–8 days",
+      "sendFeeUSD": {
+        "min": 6.16,
+        "max": 8.34,
+        "value": 7.25
+      },
+      "sendFeePercent": {
+        "min": 5.912,
+        "max": 8.0,
+        "value": 6.955
+      },
+      "fxSpreadPercent": {
+        "min": 0.12,
+        "max": 0.21,
+        "value": 0.18
+      }
+    },
+    "western_union": {
+      "_name": "WU · Bank Transfer → Cash Pickup",
+      "_speed": "1–4 days",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 0,
+            "max": 2.99,
+            "value": 2.99
+          },
+          {
+            "maxAmount": 749,
+            "min": 0,
+            "max": 2.99,
+            "value": 2.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 0,
+            "max": 2.99,
+            "value": 2.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 2.44,
+            "max": 3.3,
+            "value": 2.87
+          },
+          {
+            "maxAmount": 749,
+            "min": 2.44,
+            "max": 3.3,
+            "value": 2.87
+          },
+          {
+            "maxAmount": 1000,
+            "min": 2.4,
+            "max": 3.24,
+            "value": 2.82
+          }
+        ]
+      }
+    },
+    "western_union_debit_cash": {
+      "_name": "WU · Debit Card → Cash Pickup",
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 0,
+            "max": 5.99,
+            "value": 5.99
+          },
+          {
+            "maxAmount": 749,
+            "min": 0,
+            "max": 5.99,
+            "value": 5.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 0,
+            "max": 9.99,
+            "value": 9.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 2.44,
+            "max": 3.3,
+            "value": 2.87
+          },
+          {
+            "maxAmount": 749,
+            "min": 2.44,
+            "max": 3.3,
+            "value": 2.87
+          },
+          {
+            "maxAmount": 1000,
+            "min": 2.4,
+            "max": 3.24,
+            "value": 2.82
+          }
+        ]
+      }
+    },
+    "western_union_credit_cash": {
+      "_name": "WU · Credit Card → Cash Pickup",
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 6.0,
+            "max": 11.99,
+            "value": 11.99
+          },
+          {
+            "maxAmount": 749,
+            "min": 15.0,
+            "max": 20.99,
+            "value": 20.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 30.0,
+            "max": 39.99,
+            "value": 39.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 2.44,
+            "max": 3.3,
+            "value": 2.87
+          },
+          {
+            "maxAmount": 749,
+            "min": 2.44,
+            "max": 3.3,
+            "value": 2.87
+          },
+          {
+            "maxAmount": 1000,
+            "min": 2.4,
+            "max": 3.24,
+            "value": 2.82
+          }
+        ]
+      }
+    },
+    "western_union_cash_cash": {
+      "_name": "WU · Cash → Cash Pickup",
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "min": 6.8,
+        "max": 9.2,
+        "value": 8.0
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.6575,
+        "max": 2.2425,
+        "value": 1.95
+      }
+    },
+    "usdc_base_ach": {
+      "_fxConversionPoint": "None — recipient holds USDC",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDC on Base",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "< 1 min (Base L2)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdc_base_card": {
+      "_fxConversionPoint": "None — recipient holds USDC",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDC on Base",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "< 1 min (Base L2)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdt_eth_ach": {
+      "_fxConversionPoint": "None — recipient holds USDT",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDT on Ethereum",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~29 min (Coinbase send on Ethereum)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdt_eth_card": {
+      "_fxConversionPoint": "None — recipient holds USDT",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDT on Ethereum",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~29 min (Coinbase send on Ethereum)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bitcoin_ach_buy_sell": {
+      "_fxConversionPoint": "None — recipient holds BTC",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "BTC on Mainnet",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bitcoin_card_route": {
+      "_fxConversionPoint": "None — recipient holds BTC",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "BTC on Mainnet",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "ethereum_ach_buy_sell": {
+      "_fxConversionPoint": "None — recipient holds ETH",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "ETH on Mainnet",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "ethereum_card_route": {
+      "_fxConversionPoint": "None — recipient holds ETH",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "ETH on Mainnet",
+        "offRamp": "",
+        "settlement": ""
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": ""
+      },
+      "offRampFeePercent": {
+        "value": 0
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bank_wire_international": {
+      "_source": "US-DO adjustment: DR is heavily dollarized; SWIFT wires often received in USD with no sender-side FX conversion. fxSpreadPercent lower bound adjusted to 0%; base send fee range ($25–$55) unchanged.",
+      "fxSpreadPercent": {
+        "min": 0,
+        "max": 6,
+        "value": 3
+      },
+      "receiveFeeUSD": {
+        "min": 0,
+        "max": 25,
+        "value": 15
+      }
+    },
+    "paypal_international": {
+      "_source": "PayPal fee schedule 2025. DR-specific: heavily dollarized economy — FX spread ~0% when recipient holds USD in PayPal; ~3–4% when converting to DOP. No recipient fee or government remittance tax.",
+      "fxSpreadPercent": {
+        "min": 0,
+        "max": 4.0,
+        "value": 3.5
+      }
+    }
+  },
+  "US-AR": {
+    "_source": "Argentina corridor replacement. Traditional/remittance routes now target ARS. Crypto live FX uses the best bids in Bitso's public usd_ars Digital Dollars and usdt_ars order books. Off-ramp fees: Bitso Argentina base tier (<1.625M ARS/30d) 0.45% maker / 0.60% taker on usd_ars and usdt_ars (bitso.com/ar/fees + api.bitso.com/v3/available_books, verified 2026-10-01). No ETH/ARS book, so ETH sells via ETH→USD (0.36% taker) then USD→ARS ≈ 0.96%. ARS withdrawal (CBU/CVU) free. Rates are Bitso Alpha order-book fees; the simple app Convert charges an unpublished spread instead.",
+    "_exclude": [],
+    "bank_wire_international": {
+      "_source": "US-AR adjustment: ARS conversion is typically worse than the base SWIFT corridor because banks price in higher FX volatility and local controls. Keep a higher FX spread band and a modest incoming-bank fee assumption.",
+      "fxSpreadPercent": {
+        "min": 5,
+        "max": 8,
+        "value": 6
+      },
+      "receiveFeeUSD": {
+        "min": 5,
+        "max": 20,
+        "value": 10
+      }
+    },
+    "paypal_international": {
+      "_source": "PayPal fee schedule baseline plus Argentina-specific conversion friction. Keep the standard international send fee and widen the FX markup band for ARS conversion.",
+      "fxSpreadPercent": {
+        "min": 5.0,
+        "max": 6.0,
+        "value": 5.5
+      }
+    },
+    "usdc_base_ach": {
+      "_fxConversionPoint": "At Bitso (USDC/ARS)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDC on Base",
+        "offRamp": "Bitso",
+        "settlement": "Bank Transfer (ARS)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "< 1 min (Base L2)",
+        "offRamp": "~15 min – 2 hrs (Bitso → ARS bank)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-ARS" },
+      "offRampFeePercent": {
+        "min": 0.45,
+        "max": 0.6,
+        "value": 0.6
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdc_base_card": {
+      "_fxConversionPoint": "At Bitso (USDC/ARS)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDC on Base",
+        "offRamp": "Bitso",
+        "settlement": "Bank Transfer (ARS)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "< 1 min (Base L2)",
+        "offRamp": "~15 min – 2 hrs (Bitso → ARS bank)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-ARS" },
+      "offRampFeePercent": {
+        "min": 0.45,
+        "max": 0.6,
+        "value": 0.6
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdt_eth_ach": {
+      "_name": "USDT (Polygon, ACH)",
+      "_networkFeeSource": { "chain": "polygon" },
+      "networkFeeUSD": { "min": 0.02, "max": 0.02, "value": 0.02 },
+      "_fxConversionPoint": "At Bitso (USDT/ARS)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDT on Polygon",
+        "offRamp": "Bitso",
+        "settlement": "Bank Transfer (ARS)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~10 sec (Polygon)",
+        "offRamp": "~15 min – 2 hrs (Bitso → ARS bank)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-ARS" },
+      "offRampFeePercent": {
+        "min": 0.45,
+        "max": 0.6,
+        "value": 0.6
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdt_eth_card": {
+      "_name": "USDT (Polygon, Card)",
+      "_networkFeeSource": { "chain": "polygon" },
+      "networkFeeUSD": { "min": 0.02, "max": 0.02, "value": 0.02 },
+      "_fxConversionPoint": "At Bitso (USDT/ARS)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDT on Polygon",
+        "offRamp": "Bitso",
+        "settlement": "Bank Transfer (ARS)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~10 sec (Polygon)",
+        "offRamp": "~15 min – 2 hrs (Bitso → ARS bank)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-ARS" },
+      "offRampFeePercent": {
+        "min": 0.45,
+        "max": 0.6,
+        "value": 0.6
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bitcoin_ach_buy_sell": {
+      "_fxConversionPoint": "At Bitso (BTC/ARS)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "BTC on Mainnet",
+        "offRamp": "Bitso",
+        "settlement": "Bank Transfer (ARS)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "~15 min – 2 hrs (Bitso → ARS bank)"
+      },
+      "offRampFeePercent": {
+        "min": 0.45,
+        "max": 0.6,
+        "value": 0.6
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bitcoin_card_route": {
+      "_fxConversionPoint": "At Bitso (BTC/ARS)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "BTC on Mainnet",
+        "offRamp": "Bitso",
+        "settlement": "Bank Transfer (ARS)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "~15 min – 2 hrs (Bitso → ARS bank)"
+      },
+      "offRampFeePercent": {
+        "min": 0.45,
+        "max": 0.6,
+        "value": 0.6
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "ethereum_ach_buy_sell": {
+      "_fxConversionPoint": "At Bitso (ETH/ARS)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "ETH on Mainnet",
+        "offRamp": "Bitso",
+        "settlement": "Bank Transfer (ARS)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~15 min – 2 hrs (Bitso → ARS bank)"
+      },
+      "offRampFeePercent": {
+        "min": 0.75,
+        "max": 0.96,
+        "value": 0.96
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "ethereum_card_route": {
+      "_fxConversionPoint": "At Bitso (ETH/ARS)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "ETH on Mainnet",
+        "offRamp": "Bitso",
+        "settlement": "Bank Transfer (ARS)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~15 min – 2 hrs (Bitso → ARS bank)"
+      },
+      "offRampFeePercent": {
+        "min": 0.75,
+        "max": 0.96,
+        "value": 0.96
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    }
+  },
+  "US-NG": {
+    "_source": "World Bank Remittance Prices + Monito/WU live rates + Wise live rates, USA→NG. WU Bank Account/Cash Pickup: Monito 3-tier ($200/$500/$1000). Wise: live ACH rates ($200/$500/$1000), fixed+% model. Crossed-out fees = promo (min). Crypto off-ramp: Luno Nigeria end-to-end. Exchange taker fee Tier 1: 0.10% (0% maker); volume tiers per Luno NG schedule; 0% trading promo ran 23 Apr – 22 Jun 2026. NGN bank withdrawal: flat fee excl. 7.5% VAT — Luno's fees page (edited 2026-09-29) says ₦300 in its table and ₦500 in its text; modelled as ₦322–₦538 (~$0.24–$0.40 at ~1,328 NGN/USD), max includes ₦50 stamp duty in case it falls on the recipient (from 2026 the Nigeria Tax Act charges it to the sender). The older Flutterwave FAQ (2% capped ₦2,000) appears superseded. USDT/NGN on Luno is liquid (~118k USDT/24h, spread ~0.01%), so USDT routes off-ramp at Luno. USDC/NGN on Luno is effectively dead (1.02 USDC traded 2026-10-04, 0 on 2026-10-05; a $500 market sell fills only ~445 USDC), so the Luno USDC routes are shown as not available. USDT also has a Quidax route over Polygon (Coinbase ~$0.02, ~10 s; Quidax withdrawal 30 min – 1 hour vs Luno 6–12 hours): faster end to end and cheaper to send, but Quidax's USDT/NGN bid is lower than Luno's (~0.4% on 2026-10-06), so Luno stays cheapest above roughly $40–90. USDC routes off-ramp at Quidax instead: Quidax has no USDC/NGN book, so the recipient trades USDC→USDT→NGN on two order books (0.1% taker each; maker 0.1% on USDC/USDT, 0.07% on USDT/NGN), deposits USDC on Solana (Quidax also takes ERC-20/Polygon; not Base), and withdraws NGN by bank transfer for ₦200 + ₦50 stamp duty on ₦10,000+ (30 min – 1 hour). Quidax holds SEC Nigeria Approval-in-Principle (Aug 2024), the same status as Luno (Jul 2026). Luno USDC deposits are ERC-20 only (Base not supported on Luno NG). USDT: Ethereum on Luno NG. Sources: https://guide.luno.com/hc/en-gb/articles/14962563616157-Luno-fees-and-limits-in-Nigeria https://guide.luno.com/hc/en-gb/articles/11035643557277-What-are-the-fees-for-trading-on-the-Luno-Exchange https://guide.luno.com/hc/en-gb/articles/24966416910109-Which-cryptocurrencies-and-transfer-networks-are-supported-on-Luno https://guide.luno.com/hc/en-gb/articles/17213707622429-How-do-I-withdraw-via-Flutterwave-in-Nigeria. https://support.quidax.io/hc/en-us/articles/360016166012-What-fees-does-Quidax-charge https://support.quidax.io/hc/en-us/articles/21012275167900-Withdrawing-Fiat-NGN. Live stablecoin NGN rate: Luno API USDTNGN ticker; Quidax USDC-NGN = best bid on usdcusdt × best bid on usdtngn (app.quidax.io/api/v1/markets/tickers).",
+    "_exclude": [
+      "wise_debit",
+      "wise_credit"
+    ],
+    "wise": {
+      "_name": "Wise · Bank → Bank",
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "min": 0.862,
+        "max": 1.166,
+        "value": 1.014
+      },
+      "sendFeePercent": {
+        "min": 0.576,
+        "max": 0.78,
+        "value": 0.678
+      },
+      "fxSpreadPercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "western_union": {
+      "_name": "WU · Bank → Cash Pickup",
+      "_speed": "1–4 days",
+      "sendFeeUSD": {
+        "min": 0.0,
+        "max": 1.99,
+        "value": 1.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.19,
+        "max": 1.61,
+        "value": 1.4
+      }
+    },
+    "western_union_bank_bank": {
+      "_name": "WU · Bank → Bank Account",
+      "_speed": "1–4 days",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 0.0,
+            "max": 0.99,
+            "value": 0.99
+          },
+          {
+            "maxAmount": 749,
+            "min": 0.0,
+            "max": 0.0,
+            "value": 0.0
+          },
+          {
+            "maxAmount": 1000,
+            "min": 0.0,
+            "max": 0.0,
+            "value": 0.0
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.19,
+        "max": 1.61,
+        "value": 1.4
+      }
+    },
+    "western_union_debit_bank": {
+      "_name": "WU · Debit → Bank Account",
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 0.0,
+            "max": 0.99,
+            "value": 0.99
+          },
+          {
+            "maxAmount": 749,
+            "min": 0.0,
+            "max": 0.0,
+            "value": 0.0
+          },
+          {
+            "maxAmount": 1000,
+            "min": 0.0,
+            "max": 0.0,
+            "value": 0.0
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.19,
+        "max": 1.61,
+        "value": 1.4
+      }
+    },
+    "western_union_credit_bank": {
+      "_name": "WU · Credit → Bank Account",
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 6.0,
+            "max": 6.99,
+            "value": 6.99
+          },
+          {
+            "maxAmount": 749,
+            "min": 15.0,
+            "max": 15.0,
+            "value": 15.0
+          },
+          {
+            "maxAmount": 1000,
+            "min": 30.0,
+            "max": 30.0,
+            "value": 30.0
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.19,
+        "max": 1.61,
+        "value": 1.4
+      }
+    },
+    "western_union_debit_cash": {
+      "_name": "WU · Debit → Cash Pickup",
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 0.0,
+            "max": 5.99,
+            "value": 5.99
+          },
+          {
+            "maxAmount": 749,
+            "min": 0.0,
+            "max": 8.99,
+            "value": 8.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 0.0,
+            "max": 8.99,
+            "value": 8.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.19,
+        "max": 1.61,
+        "value": 1.4
+      }
+    },
+    "western_union_credit_cash": {
+      "_name": "WU · Credit → Cash Pickup",
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 6.0,
+            "max": 11.99,
+            "value": 11.99
+          },
+          {
+            "maxAmount": 749,
+            "min": 15.0,
+            "max": 23.99,
+            "value": 23.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 30.0,
+            "max": 38.99,
+            "value": 38.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 1.19,
+        "max": 1.61,
+        "value": 1.4
+      }
+    },
+    "western_union_cash_cash": {
+      "_name": "WU · Cash → Cash Pickup",
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "min": 6.8,
+        "max": 9.2,
+        "value": 8.0
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": -0.17,
+        "max": -0.17,
+        "value": -0.17
+      }
+    },
+    "ethereum_network_only": {
+      "_fxConversionPoint": "At Luno (ETH/NGN)",
+      "_providerFlow": {
+        "network": "ETH Mainnet",
+        "offRamp": "Luno",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "_speedBreakdown": {
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "6–12 hours (Luno bank transfer)"
+      },
+      "offRampFeePercent": {
+        "min": 0,
+        "max": 0.1,
+        "value": 0.1,
+        "description": "Off-Ramp Trade Fee (taker, Tier 1)"
+      },
+      "offRampFeeUSD": {
+        "description": "NGN Bank Withdrawal (₦300–₦500 + 7.5% VAT)",
+        "tiers": [
+          {
+            "maxAmount": 1000,
+            "min": 0.24,
+            "max": 0.44,
+            "value": 0.4
+          }
+        ]
+      }
+    },
+    "ethereum_ach_buy_sell": {
+      "_fxConversionPoint": "At Luno (ETH/NGN)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "ETH on Mainnet",
+        "offRamp": "Luno",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "6–12 hours (Luno bank transfer)"
+      },
+      "offRampFeePercent": {
+        "min": 0,
+        "max": 0.1,
+        "value": 0.1,
+        "description": "Off-Ramp Trade Fee (taker, Tier 1)"
+      },
+      "offRampFeeUSD": {
+        "description": "NGN Bank Withdrawal (₦300–₦500 + 7.5% VAT)",
+        "tiers": [
+          {
+            "maxAmount": 1000,
+            "min": 0.24,
+            "max": 0.44,
+            "value": 0.4
+          }
+        ]
+      }
+    },
+    "ethereum_card_route": {
+      "_fxConversionPoint": "At Luno (ETH/NGN)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "ETH on Mainnet",
+        "offRamp": "Luno",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "6–12 hours (Luno bank transfer)"
+      },
+      "offRampFeePercent": {
+        "min": 0,
+        "max": 0.1,
+        "value": 0.1,
+        "description": "Off-Ramp Trade Fee (taker, Tier 1)"
+      },
+      "offRampFeeUSD": {
+        "description": "NGN Bank Withdrawal (₦300–₦500 + 7.5% VAT)",
+        "tiers": [
+          {
+            "maxAmount": 1000,
+            "min": 0.24,
+            "max": 0.44,
+            "value": 0.4
+          }
+        ]
+      }
+    },
+    "usdc_base_ach": {
+      "_networkFeeSource": { "chain": "ethereum" },
+      "_name": "USDC (Luno, ACH)",
+      "_offRampUnavailable": "Luno's USDC/NGN bid book is too thin for reliable cash-out across the displayed amounts. Use the Quidax route.",
+      "_fxConversionPoint": "At Luno (USDC/NGN)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDC on Ethereum",
+        "offRamp": "Luno",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~15 min (ERC-20, 30 confirmations)",
+        "offRamp": "6–12 hours (Luno bank transfer)"
+      },
+      "_fxRateSource": { "market": "luno", "instrument": "USDC-NGN" },
+      "offRampFeePercent": {
+        "min": 0,
+        "max": 0.1,
+        "value": 0.1,
+        "description": "Off-Ramp Trade Fee (taker, Tier 1)"
+      },
+      "offRampFeeUSD": {
+        "description": "NGN Bank Withdrawal (₦300–₦500 + 7.5% VAT)",
+        "tiers": [
+          {
+            "maxAmount": 1000,
+            "min": 0.24,
+            "max": 0.44,
+            "value": 0.4
+          }
+        ]
+      },
+      "networkFeeUSD": {
+        "min": 0.02,
+        "max": 0.33,
+        "value": 0.33
+      }
+    },
+    "usdc_base_card": {
+      "_networkFeeSource": { "chain": "ethereum" },
+      "_name": "USDC (Luno, Card)",
+      "_offRampUnavailable": "Luno's USDC/NGN bid book is too thin for reliable cash-out across the displayed amounts. Use the Quidax route.",
+      "_fxConversionPoint": "At Luno (USDC/NGN)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDC on Ethereum",
+        "offRamp": "Luno",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~15 min (ERC-20, 30 confirmations)",
+        "offRamp": "6–12 hours (Luno bank transfer)"
+      },
+      "_fxRateSource": { "market": "luno", "instrument": "USDC-NGN" },
+      "offRampFeePercent": {
+        "min": 0,
+        "max": 0.1,
+        "value": 0.1,
+        "description": "Off-Ramp Trade Fee (taker, Tier 1)"
+      },
+      "offRampFeeUSD": {
+        "description": "NGN Bank Withdrawal (₦300–₦500 + 7.5% VAT)",
+        "tiers": [
+          {
+            "maxAmount": 1000,
+            "min": 0.24,
+            "max": 0.44,
+            "value": 0.4
+          }
+        ]
+      },
+      "networkFeeUSD": {
+        "min": 0.02,
+        "max": 0.33,
+        "value": 0.33
+      }
+    },
+    "usdt_eth_ach": {
+      "_name": "USDT (Luno, Ethereum, ACH)",
+      "_fxConversionPoint": "At Luno (USDT/NGN)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDT on Ethereum",
+        "offRamp": "Luno",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~29 min (Coinbase send on Ethereum)",
+        "offRamp": "6–12 hours (Luno bank transfer)"
+      },
+      "_fxRateSource": { "market": "luno", "instrument": "USDT-NGN" },
+      "offRampFeePercent": {
+        "min": 0,
+        "max": 0.1,
+        "value": 0.1,
+        "description": "Off-Ramp Trade Fee (taker, Tier 1)"
+      },
+      "offRampFeeUSD": {
+        "description": "NGN Bank Withdrawal (₦300–₦500 + 7.5% VAT)",
+        "tiers": [
+          {
+            "maxAmount": 1000,
+            "min": 0.24,
+            "max": 0.44,
+            "value": 0.4
+          }
+        ]
+      }
+    },
+    "usdt_eth_card": {
+      "_name": "USDT (Luno, Ethereum, Card)",
+      "_fxConversionPoint": "At Luno (USDT/NGN)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDT on Ethereum",
+        "offRamp": "Luno",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~29 min (Coinbase send on Ethereum)",
+        "offRamp": "6–12 hours (Luno bank transfer)"
+      },
+      "_fxRateSource": { "market": "luno", "instrument": "USDT-NGN" },
+      "offRampFeePercent": {
+        "min": 0,
+        "max": 0.1,
+        "value": 0.1,
+        "description": "Off-Ramp Trade Fee (taker, Tier 1)"
+      },
+      "offRampFeeUSD": {
+        "description": "NGN Bank Withdrawal (₦300–₦500 + 7.5% VAT)",
+        "tiers": [
+          {
+            "maxAmount": 1000,
+            "min": 0.24,
+            "max": 0.44,
+            "value": 0.4
+          }
+        ]
+      }
+    },
+    "bitcoin_ach_buy_sell": {
+      "_fxConversionPoint": "At Luno (BTC/NGN)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "BTC on Mainnet",
+        "offRamp": "Luno",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "6–12 hours (Luno bank transfer)"
+      },
+      "offRampFeePercent": {
+        "min": 0,
+        "max": 0.1,
+        "value": 0.1,
+        "description": "Off-Ramp Trade Fee (taker, Tier 1)"
+      },
+      "offRampFeeUSD": {
+        "description": "NGN Bank Withdrawal (₦300–₦500 + 7.5% VAT)",
+        "tiers": [
+          {
+            "maxAmount": 1000,
+            "min": 0.24,
+            "max": 0.44,
+            "value": 0.4
+          }
+        ]
+      }
+    },
+    "bitcoin_card_route": {
+      "_fxConversionPoint": "At Luno (BTC/NGN)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "BTC on Mainnet",
+        "offRamp": "Luno",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "6–12 hours (Luno bank transfer)"
+      },
+      "offRampFeePercent": {
+        "min": 0,
+        "max": 0.1,
+        "value": 0.1,
+        "description": "Off-Ramp Trade Fee (taker, Tier 1)"
+      },
+      "offRampFeeUSD": {
+        "description": "NGN Bank Withdrawal (₦300–₦500 + 7.5% VAT)",
+        "tiers": [
+          {
+            "maxAmount": 1000,
+            "min": 0.24,
+            "max": 0.44,
+            "value": 0.4
+          }
+        ]
+      }
+    },
+    "bank_wire_international": {
+      "_source": "US-NG adjustment: NGN is a high-volatility currency; FX spread floor raised to 4%. Nigerian bank incoming SWIFT fees are not standardized or publicly published by major institutions. SWIFT correspondent routing common for Nigeria — swiftFeeUSD may apply but is unconfirmed.",
+      "fxSpreadPercent": {
+        "min": 4,
+        "max": 8,
+        "value": 6
+      },
+      "receiveFeeUSD": {
+        "min": 0,
+        "max": 25,
+        "value": 10
+      }
+    },
+    "paypal_international": {
+      "_source": "PayPal fee schedule 2025. NG-specific: PayPal returned to Nigeria Jan 2026 via Paga partnership — recipients need Paga-linked PayPal account. NGN is high-volatility; FX spread at upper end. Paga withdrawal fee (~1–2%) applies when recipient withdraws to Nigerian bank account.",
+      "fxSpreadPercent": {
+        "min": 4.0,
+        "max": 5.0,
+        "value": 4.5
+      },
+      "additionalFeesPercent": {
+        "min": 1.0,
+        "max": 2.0,
+        "value": 1.5,
+        "description": "Paga withdrawal fee (~1–2% to Nigerian bank account)"
+      }
+    }
+  },
+  "US-ID": {
+    "_source": "Cash pickup: World Bank Remittance Prices USA→ID ($200 ref) + Monito live rates ($500 ref, $1000 imputed from pattern). Bank account: Monito live rates ($200 ref, flat). Tiers: ≤$499=ref200, $500-749=ref500, $750-1000=ref1000. Crypto off-ramp: Indodax (Bappebti-registered, Indonesia's largest crypto exchange by volume). All-in IDR taker sell (USDC/USDT → IDR, post-PMK 50/2025 + Mar 2026 CFX): 0.20% taker (0.10% maker) + 0.21% PPh on sell + 0.00555% CFX (cut from 0.0111% on 2026-10-01, blog.indodax.com/penurunan-biaya-cfx-1-okt-2026) ≈ 0.416% taker / 0.316% maker all-in (fee table, help.indodax.com/hc/id/articles/4416646599705, edited 2026-09-29). IDR bank withdrawal: Rp 10,000 flat, +Rp 1,000 with SMS OTP (~$0.555–0.611 at ~18,009 IDR/USD). Sources: https://help.indodax.com/hc/en-us/articles/35434337431577-How-much-is-the-Rupiah-withdrawal-fee-on-Indodax, https://blog.indodax.com/pmk-50-2025/. Live stablecoin IDR rates use the best bids in Indodax's public USDT-IDR and USDC-IDR order books.",
+    "_exclude": [
+      "wise_debit",
+      "wise_credit"
+    ],
+    "wise": {
+      "_name": "Wise · Bank → Bank Account",
+      "_speed": "Same day (5–8 hrs)",
+      "_source": "wise.com/send (Apr 2026)",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 2.11,
+            "max": 2.85,
+            "value": 2.48
+          },
+          {
+            "maxAmount": 749,
+            "min": 3.71,
+            "max": 5.03,
+            "value": 4.37
+          },
+          {
+            "maxAmount": 1000,
+            "min": 6.38,
+            "max": 8.63,
+            "value": 7.5
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "western_union": {
+      "_name": "WU · Bank → Cash Pickup",
+      "_speed": "3–5 days",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          },
+          {
+            "maxAmount": 749,
+            "min": 0.0,
+            "max": 4.99,
+            "value": 4.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 0.0,
+            "max": 4.99,
+            "value": 4.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 2.703,
+            "max": 3.657,
+            "value": 3.18
+          },
+          {
+            "maxAmount": 1000,
+            "min": 2.227,
+            "max": 3.013,
+            "value": 2.62
+          }
+        ]
+      }
+    },
+    "western_union_debit_cash": {
+      "_name": "WU · Debit Card → Cash Pickup",
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          },
+          {
+            "maxAmount": 749,
+            "min": 0.0,
+            "max": 6.99,
+            "value": 6.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 0.0,
+            "max": 8.99,
+            "value": 8.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 2.703,
+            "max": 3.657,
+            "value": 3.18
+          },
+          {
+            "maxAmount": 1000,
+            "min": 2.227,
+            "max": 3.013,
+            "value": 2.62
+          }
+        ]
+      }
+    },
+    "western_union_credit_cash": {
+      "_name": "WU · Credit Card → Cash Pickup",
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          },
+          {
+            "maxAmount": 749,
+            "min": 15.0,
+            "max": 23.99,
+            "value": 23.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 30.0,
+            "max": 38.99,
+            "value": 38.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 2.703,
+            "max": 3.657,
+            "value": 3.18
+          },
+          {
+            "maxAmount": 1000,
+            "min": 2.227,
+            "max": 3.013,
+            "value": 2.62
+          }
+        ]
+      }
+    },
+    "western_union_cash_cash": {
+      "_name": "WU · Cash → Cash Pickup",
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "min": 6.8,
+        "max": 9.2,
+        "value": 8.0
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 8.755,
+        "max": 11.845,
+        "value": 10.3
+      }
+    },
+    "western_union_bank_bank": {
+      "_name": "WU · Bank → Bank Account",
+      "_speed": "1–5 days",
+      "sendFeeUSD": {
+        "min": 0.0,
+        "max": 0.99,
+        "value": 0.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.346,
+            "max": 1.822,
+            "value": 1.58
+          },
+          {
+            "maxAmount": 749,
+            "min": 1.335,
+            "max": 1.805,
+            "value": 1.57
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.284,
+            "max": 1.736,
+            "value": 1.51
+          }
+        ]
+      }
+    },
+    "western_union_debit_bank": {
+      "_name": "WU · Debit → Bank Account",
+      "_speed": "Next day",
+      "sendFeeUSD": {
+        "min": 0.0,
+        "max": 2.99,
+        "value": 2.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.346,
+            "max": 1.822,
+            "value": 1.58
+          },
+          {
+            "maxAmount": 749,
+            "min": 1.335,
+            "max": 1.805,
+            "value": 1.57
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.284,
+            "max": 1.736,
+            "value": 1.51
+          }
+        ]
+      }
+    },
+    "western_union_credit_bank": {
+      "_name": "WU · Credit → Bank Account",
+      "_speed": "Next day",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 6.0,
+            "max": 10.99,
+            "value": 10.99
+          },
+          {
+            "maxAmount": 749,
+            "min": 15.0,
+            "max": 19.99,
+            "value": 19.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 30.0,
+            "max": 34.99,
+            "value": 34.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.346,
+            "max": 1.822,
+            "value": 1.58
+          },
+          {
+            "maxAmount": 749,
+            "min": 1.335,
+            "max": 1.805,
+            "value": 1.57
+          },
+          {
+            "maxAmount": 1000,
+            "min": 1.284,
+            "max": 1.736,
+            "value": 1.51
+          }
+        ]
+      }
+    },
+    "ethereum_network_only": {
+      "_fxConversionPoint": "At Indodax (ETH/IDR)",
+      "_providerFlow": {
+        "network": "ETH Mainnet",
+        "offRamp": "Indodax",
+        "settlement": "Bank Transfer (IDR)"
+      },
+      "_speedBreakdown": {
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "Instant–1 day (BI-Fast / RTGS)"
+      },
+      "offRampFeePercent": {
+        "min": 0.316,
+        "max": 0.416,
+        "value": 0.416
+      },
+      "offRampFeeUSD": {
+        "min": 0.555,
+        "max": 0.611,
+        "value": 0.555
+      }
+    },
+    "ethereum_ach_buy_sell": {
+      "_fxConversionPoint": "At Indodax (ETH/IDR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "ETH on Mainnet",
+        "offRamp": "Indodax",
+        "settlement": "Bank Transfer (IDR)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "Instant–1 day (BI-Fast / RTGS)"
+      },
+      "offRampFeePercent": {
+        "min": 0.316,
+        "max": 0.416,
+        "value": 0.416
+      },
+      "offRampFeeUSD": {
+        "min": 0.555,
+        "max": 0.611,
+        "value": 0.555
+      }
+    },
+    "ethereum_card_route": {
+      "_fxConversionPoint": "At Indodax (ETH/IDR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "ETH on Mainnet",
+        "offRamp": "Indodax",
+        "settlement": "Bank Transfer (IDR)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "Instant–1 day (BI-Fast / RTGS)"
+      },
+      "offRampFeePercent": {
+        "min": 0.316,
+        "max": 0.416,
+        "value": 0.416
+      },
+      "offRampFeeUSD": {
+        "min": 0.555,
+        "max": 0.611,
+        "value": 0.555
+      }
+    },
+    "usdc_base_ach": {
+      "_fxConversionPoint": "At Indodax (USDC/IDR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDC on Base",
+        "offRamp": "Indodax",
+        "settlement": "Bank Transfer (IDR)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "< 1 min (Base L2)",
+        "offRamp": "Instant–1 day (BI-Fast / RTGS)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-IDR" },
+      "offRampFeePercent": {
+        "min": 0.316,
+        "max": 0.416,
+        "value": 0.416
+      },
+      "offRampFeeUSD": {
+        "min": 0.555,
+        "max": 0.611,
+        "value": 0.555
+      }
+    },
+    "usdc_base_card": {
+      "_fxConversionPoint": "At Indodax (USDC/IDR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDC on Base",
+        "offRamp": "Indodax",
+        "settlement": "Bank Transfer (IDR)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "< 1 min (Base L2)",
+        "offRamp": "Instant–1 day (BI-Fast / RTGS)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-IDR" },
+      "offRampFeePercent": {
+        "min": 0.316,
+        "max": 0.416,
+        "value": 0.416
+      },
+      "offRampFeeUSD": {
+        "min": 0.555,
+        "max": 0.611,
+        "value": 0.555
+      }
+    },
+    "usdt_eth_ach": {
+      "_name": "USDT (Polygon, ACH)",
+      "_networkFeeSource": { "chain": "polygon" },
+      "networkFeeUSD": { "min": 0.02, "max": 0.02, "value": 0.02 },
+      "_fxConversionPoint": "At Indodax (USDT/IDR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDT on Polygon",
+        "offRamp": "Indodax",
+        "settlement": "Bank Transfer (IDR)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~10 sec (Polygon)",
+        "offRamp": "Instant–1 day (BI-Fast / RTGS)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-IDR" },
+      "offRampFeePercent": {
+        "min": 0.316,
+        "max": 0.416,
+        "value": 0.416
+      },
+      "offRampFeeUSD": {
+        "min": 0.555,
+        "max": 0.611,
+        "value": 0.555
+      }
+    },
+    "usdt_eth_card": {
+      "_name": "USDT (Polygon, Card)",
+      "_networkFeeSource": { "chain": "polygon" },
+      "networkFeeUSD": { "min": 0.02, "max": 0.02, "value": 0.02 },
+      "_fxConversionPoint": "At Indodax (USDT/IDR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDT on Polygon",
+        "offRamp": "Indodax",
+        "settlement": "Bank Transfer (IDR)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~10 sec (Polygon)",
+        "offRamp": "Instant–1 day (BI-Fast / RTGS)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-IDR" },
+      "offRampFeePercent": {
+        "min": 0.316,
+        "max": 0.416,
+        "value": 0.416
+      },
+      "offRampFeeUSD": {
+        "min": 0.555,
+        "max": 0.611,
+        "value": 0.555
+      }
+    },
+    "bitcoin_ach_buy_sell": {
+      "_fxConversionPoint": "At Indodax (BTC/IDR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "BTC on Mainnet",
+        "offRamp": "Indodax",
+        "settlement": "Bank Transfer (IDR)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "Instant–1 day (BI-Fast / RTGS)"
+      },
+      "offRampFeePercent": {
+        "min": 0.316,
+        "max": 0.416,
+        "value": 0.416
+      },
+      "offRampFeeUSD": {
+        "min": 0.555,
+        "max": 0.611,
+        "value": 0.555
+      }
+    },
+    "bitcoin_card_route": {
+      "_fxConversionPoint": "At Indodax (BTC/IDR)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "BTC on Mainnet",
+        "offRamp": "Indodax",
+        "settlement": "Bank Transfer (IDR)"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "Instant–1 day (BI-Fast / RTGS)"
+      },
+      "offRampFeePercent": {
+        "min": 0.316,
+        "max": 0.416,
+        "value": 0.416
+      },
+      "offRampFeeUSD": {
+        "min": 0.555,
+        "max": 0.611,
+        "value": 0.555
+      }
+    },
+    "paypal_international": {
+      "_source": "PayPal fee schedule 2025. ID-specific: IDR is a restricted currency under Bank Indonesia — FX spread at upper end. Funds land in Indonesian bank accounts only (no direct e-wallet P2P). PayPal withdrawal fee to Indonesian bank ($0.25–$15) not modeled due to wide variability.",
+      "fxSpreadPercent": {
+        "min": 4.0,
+        "max": 5.0,
+        "value": 4.5
+      }
+    }
+  },
+  "US-BR": {
+    "_source": "World Bank Remittance Prices, USA→BR. Tiers: <$500 uses $200 reference row, $500+ uses $500 reference row. Crypto off-ramp: Mercado Bitcoin (USDC/USDT/ETH/BTC → BRL via PIX). Replaced Bitso, which is closing retail in Brazil (stopped crediting crypto deposits 2026-10-01, all services end 2026-10-31) and named Mercado Bitcoin as the successor for its Brazilian clients (support.bitso.com article 52896460737812). Fees (mercadobitcoin.com.br \"Conta, taxas e limites\", read 2026-10-01): Classic/Pro order book at the base tier (R$0–10k/30d) 0.30% maker / 0.70% taker; the simple app \"Negociação Rápida\" charges below 1% for R$1k–10k (1–2% for R$100–1k) plus up to 2% spread. PIX withdrawal free (R$1k/24h unverified, R$50k/24h verified); crypto deposits free. USDC deposits on Ethereum/Polygon/Solana/Stellar/Sui — no Base — so USDC routes go over Solana; USDT on Ethereum/Polygon/Solana/Tron (api.mercadobitcoin.net/api/v4/{coin}/networks). Regulatory status: no exchange in Brazil holds Banco Central SPSAV authorization yet (Lei 14.478/2022, Res. BCB 519–521; existing operators must file by 2026-10-30 and may keep operating while pending, Res. 520 Art. 88). Mercado Bitcoin SPSAV (CNPJ 18.213.434/0001-35) states it is \"em processo de autorização\" as a corretora de ativos virtuais; its group already holds BCB-authorized broker and payment-institution licences. Not yet in BCB's applicant dataset as of 2026-09-30. Res. BCB 589 (2026-09-23) may bar banks from serving unauthorized exchanges from 2026-11-06 — re-check PIX access then. Brazil has mild FX friction (IOF on FX transactions) which sustains a modest stablecoin premium (~1–2% vs interbank USD/BRL); a proposed 3.5% IOF on crypto purchases was not in force as of 2026-10-01. Live stablecoin BRL rates use the best bids in Mercado Bitcoin's public USDC-BRL and USDT-BRL order books.",
+    "_exclude": [
+      "wise_debit",
+      "wise_credit",
+      "western_union_bank_bank"
+    ],
+    "ethereum_network_only": {
+      "_fxConversionPoint": "At Mercado Bitcoin (ETH/BRL)",
+      "_providerFlow": {
+        "network": "ETH Mainnet",
+        "offRamp": "Mercado Bitcoin",
+        "settlement": "PIX"
+      },
+      "_speedBreakdown": {
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~5–30 sec (PIX)"
+      },
+      "offRampFeePercent": {
+        "min": 0.3,
+        "max": 0.7,
+        "value": 0.7
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "ethereum_ach_buy_sell": {
+      "_fxConversionPoint": "At Mercado Bitcoin (ETH/BRL)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "ETH on Mainnet",
+        "offRamp": "Mercado Bitcoin",
+        "settlement": "PIX"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~5–30 sec (PIX)"
+      },
+      "offRampFeePercent": {
+        "min": 0.3,
+        "max": 0.7,
+        "value": 0.7
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "ethereum_card_route": {
+      "_fxConversionPoint": "At Mercado Bitcoin (ETH/BRL)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "ETH on Mainnet",
+        "offRamp": "Mercado Bitcoin",
+        "settlement": "PIX"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~5–30 sec (PIX)"
+      },
+      "offRampFeePercent": {
+        "min": 0.3,
+        "max": 0.7,
+        "value": 0.7
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdc_base_ach": {
+      "_fxConversionPoint": "At Mercado Bitcoin (USDC/BRL)",
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-BRL" },
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDC on Solana",
+        "offRamp": "Mercado Bitcoin",
+        "settlement": "PIX"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "< 1 min (Solana)",
+        "offRamp": "~5–30 sec (PIX)"
+      },
+      "offRampFeePercent": {
+        "min": 0.3,
+        "max": 0.7,
+        "value": 0.7
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdc_base_card": {
+      "_fxConversionPoint": "At Mercado Bitcoin (USDC/BRL)",
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-BRL" },
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDC on Solana",
+        "offRamp": "Mercado Bitcoin",
+        "settlement": "PIX"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "< 1 min (Solana)",
+        "offRamp": "~5–30 sec (PIX)"
+      },
+      "offRampFeePercent": {
+        "min": 0.3,
+        "max": 0.7,
+        "value": 0.7
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdt_eth_ach": {
+      "_name": "USDT (Polygon, ACH)",
+      "_networkFeeSource": { "chain": "polygon" },
+      "networkFeeUSD": { "min": 0.02, "max": 0.02, "value": 0.02 },
+      "_fxConversionPoint": "At Mercado Bitcoin (USDT/BRL)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDT on Polygon",
+        "offRamp": "Mercado Bitcoin",
+        "settlement": "PIX"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~10 sec (Polygon)",
+        "offRamp": "~5–30 sec (PIX)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-BRL" },
+      "offRampFeePercent": {
+        "min": 0.3,
+        "max": 0.7,
+        "value": 0.7
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "usdt_eth_card": {
+      "_name": "USDT (Polygon, Card)",
+      "_networkFeeSource": { "chain": "polygon" },
+      "networkFeeUSD": { "min": 0.02, "max": 0.02, "value": 0.02 },
+      "_fxConversionPoint": "At Mercado Bitcoin (USDT/BRL)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDT on Polygon",
+        "offRamp": "Mercado Bitcoin",
+        "settlement": "PIX"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~10 sec (Polygon)",
+        "offRamp": "~5–30 sec (PIX)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-BRL" },
+      "offRampFeePercent": {
+        "min": 0.3,
+        "max": 0.7,
+        "value": 0.7
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bitcoin_ach_buy_sell": {
+      "_fxConversionPoint": "At Mercado Bitcoin (BTC/BRL)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "BTC on Mainnet",
+        "offRamp": "Mercado Bitcoin",
+        "settlement": "PIX"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "~5–30 sec (PIX)"
+      },
+      "offRampFeePercent": {
+        "min": 0.3,
+        "max": 0.7,
+        "value": 0.7
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bitcoin_card_route": {
+      "_fxConversionPoint": "At Mercado Bitcoin (BTC/BRL)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "BTC on Mainnet",
+        "offRamp": "Mercado Bitcoin",
+        "settlement": "PIX"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "~5–30 sec (PIX)"
+      },
+      "offRampFeePercent": {
+        "min": 0.3,
+        "max": 0.7,
+        "value": 0.7
+      },
+      "offRampFeeUSD": {
+        "value": 0
+      }
+    },
+    "bank_wire_international": {
+      "fxSpreadPercent": {
+        "min": 3.5,
+        "max": 7,
+        "value": 5
+      },
+      "sendFeeUSD": {
+        "min": 30,
+        "max": 60,
+        "value": 45
+      },
+      "receiveFeeUSD": {
+        "min": 10,
+        "max": 30,
+        "value": 20
+      }
+    },
+    "paypal_international": {
+      "_source": "PayPal fee schedule 2025. Brazil-specific: IOF tax (Imposto sobre Operações Financeiras) at 0.38% applies to all inbound foreign FX transactions. Personal account recipients pay ~3.9% conversion fee when converting USD→BRL inside PayPal.",
+      "fxSpreadPercent": {
+        "min": 4,
+        "max": 5,
+        "value": 4.5
+      },
+      "additionalFeesPercent": {
+        "min": 0.38,
+        "max": 4.28,
+        "value": 4.28,
+        "description": "Brazil IOF tax (0.38%) + recipient USD→BRL conversion fee (~3.9%)"
+      }
+    },
+    "wise": {
+      "sendFeeUSD": {
+        "min": 0.717,
+        "max": 0.969,
+        "value": 0.843
+      },
+      "sendFeePercent": {
+        "min": 0.912,
+        "max": 1.234,
+        "value": 1.073
+      },
+      "fxSpreadPercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "western_union_credit_bank": {
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "min": 4.2415,
+        "max": 5.7385,
+        "value": 4.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 2.0995,
+        "max": 2.8405,
+        "value": 2.47
+      }
+    },
+    "western_union_debit_bank": {
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "min": 4.2415,
+        "max": 5.7385,
+        "value": 4.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 2.0995,
+        "max": 2.8405,
+        "value": 2.47
+      }
+    },
+    "western_union": {
+      "_speed": "3–5 days",
+      "sendFeeUSD": {
+        "min": 4.2415,
+        "max": 5.7385,
+        "value": 4.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 2.363,
+        "max": 3.197,
+        "value": 2.78
+      }
+    },
+    "western_union_credit_cash": {
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 5.9415,
+            "max": 8.0385,
+            "value": 6.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 3.2215,
+        "max": 4.3585,
+        "value": 3.79
+      }
+    },
+    "western_union_debit_cash": {
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 5.9415,
+            "max": 8.0385,
+            "value": 6.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 3.2215,
+        "max": 4.3585,
+        "value": 3.79
+      }
+    },
+    "western_union_cash_cash": {
+      "_speed": "< 1 hour",
+      "sendFeeUSD": {
+        "min": 6.8,
+        "max": 9.2,
+        "value": 8.0
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 4.488,
+        "max": 6.072,
+        "value": 5.28
+      }
+    }
+  },
+  "US-PH": {
+    "_source": "World Bank Remittance Prices, USA→PH. Tiers: ≤$499 uses $200 reference row, $500–$1000 uses $500 reference row. Crypto off-ramp: Coins Pro (the order-book exchange product of Coins.ph). Fees: 0.10% maker / 0.15% taker spot trading (Tier 0, support.coins.ph article 11620285112217, updated 2026-09-29) + ₱5 InstaPay cash-out (~$0.08 at ~62.8 PHP/USD; PESONet free) per support.coins.ph articles 360000544922 and 201919230. The app Convert has 0% fee but an unpublished spread. No TDS/GST friction in PH — the Philippines has a competitive, lightly-regulated crypto market and stablecoins trade at ~interbank parity (typically within ±0.2% of USD/PHP, vs. India's ~5% premium). Live stablecoin PHP rates use the best bids in Coins Pro's public USDC-PHP and USDT-PHP order books. Sources: https://support.coins.ph/hc/en-us/articles/11620285112217 and https://support.coins.ph/hc/en-us/articles/201919230.",
+    "_exclude": [
+      "wise_debit",
+      "wise_credit",
+      "western_union_debit_cash"
+    ],
+    "wise": {
+      "_source": "https://wise.com/us/pricing/send-money",
+      "_speed": "1–3 days",
+      "sendFeeUSD": {
+        "min": 5.925,
+        "max": 8.015,
+        "value": 6.97
+      },
+      "sendFeePercent": {
+        "min": 0.485,
+        "max": 0.655,
+        "value": 0.57
+      },
+      "fxSpreadPercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      }
+    },
+    "western_union_bank_bank": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Philippines",
+      "sendFeeUSD": {
+        "min": 1.6915,
+        "max": 2.2885,
+        "value": 1.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 2.091,
+        "max": 2.829,
+        "value": 2.46
+      }
+    },
+    "western_union": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Philippines",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 3.3915,
+            "max": 4.5885,
+            "value": 3.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 2.091,
+        "max": 2.829,
+        "value": 2.46
+      }
+    },
+    "western_union_debit_bank": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Philippines",
+      "_speed": "Next day",
+      "sendFeeUSD": {
+        "min": 1.6915,
+        "max": 2.2885,
+        "value": 1.99
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 2.091,
+        "max": 2.829,
+        "value": 2.46
+      }
+    },
+    "western_union_credit_bank": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Philippines",
+      "_speed": "Next day",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.6915,
+            "max": 2.2885,
+            "value": 1.99
+          },
+          {
+            "maxAmount": 1000,
+            "min": 12.3165,
+            "max": 16.6635,
+            "value": 14.49
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 2.091,
+        "max": 2.829,
+        "value": 2.46
+      }
+    },
+    "western_union_credit_cash": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Philippines",
+      "sendFeeUSD": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 18.2665,
+            "max": 24.7135,
+            "value": 21.49
+          },
+          {
+            "maxAmount": 1000,
+            "min": 4.2415,
+            "max": 5.7385,
+            "value": 4.99
+          }
+        ]
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "tiers": [
+          {
+            "maxAmount": 499,
+            "min": 1.1305,
+            "max": 1.5295,
+            "value": 1.33
+          },
+          {
+            "maxAmount": 1000,
+            "min": 2.091,
+            "max": 2.829,
+            "value": 2.46
+          }
+        ]
+      }
+    },
+    "western_union_cash_cash": {
+      "_source": "https://remittanceprices.worldbank.org/corridor/United%20States/Philippines",
+      "sendFeeUSD": {
+        "min": 6.8,
+        "max": 9.2,
+        "value": 8.0
+      },
+      "sendFeePercent": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "fxSpreadPercent": {
+        "min": 0.901,
+        "max": 1.219,
+        "value": 1.06
+      }
+    },
+    "ethereum_network_only": {
+      "_fxConversionPoint": "At Coins Pro (ETH/PHP)",
+      "_providerFlow": {
+        "network": "ETH Mainnet",
+        "offRamp": "Coins Pro",
+        "settlement": "InstaPay / GCash"
+      },
+      "_speedBreakdown": {
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~1–5 min (GCash/InstaPay)"
+      },
+      "offRampFeePercent": {
+        "min": 0.1,
+        "max": 0.15,
+        "value": 0.15
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0.08,
+        "value": 0.08
+      }
+    },
+    "ethereum_ach_buy_sell": {
+      "_fxConversionPoint": "At Coins Pro (ETH/PHP)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "ETH on Mainnet",
+        "offRamp": "Coins Pro",
+        "settlement": "InstaPay / GCash"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~1–5 min (GCash/InstaPay)"
+      },
+      "offRampFeePercent": {
+        "min": 0.1,
+        "max": 0.15,
+        "value": 0.15
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0.08,
+        "value": 0.08
+      }
+    },
+    "ethereum_card_route": {
+      "_fxConversionPoint": "At Coins Pro (ETH/PHP)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "ETH on Mainnet",
+        "offRamp": "Coins Pro",
+        "settlement": "InstaPay / GCash"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~1–5 min (GCash/InstaPay)"
+      },
+      "offRampFeePercent": {
+        "min": 0.1,
+        "max": 0.15,
+        "value": 0.15
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0.08,
+        "value": 0.08
+      }
+    },
+    "usdc_base_ach": {
+      "_fxConversionPoint": "At Coins Pro (USDC/PHP)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDC on Base",
+        "offRamp": "Coins Pro",
+        "settlement": "InstaPay / GCash"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "< 1 min (Base L2)",
+        "offRamp": "~1–5 min (GCash/InstaPay)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-PHP" },
+      "offRampFeePercent": {
+        "min": 0.1,
+        "max": 0.15,
+        "value": 0.15
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0.08,
+        "value": 0.08
+      }
+    },
+    "usdc_base_card": {
+      "_fxConversionPoint": "At Coins Pro (USDC/PHP)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDC on Base",
+        "offRamp": "Coins Pro",
+        "settlement": "InstaPay / GCash"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "< 1 min (Base L2)",
+        "offRamp": "~1–5 min (GCash/InstaPay)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDC-PHP" },
+      "offRampFeePercent": {
+        "min": 0.1,
+        "max": 0.15,
+        "value": 0.15
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0.08,
+        "value": 0.08
+      }
+    },
+    "usdt_eth_ach": {
+      "_name": "USDT (Polygon, ACH)",
+      "_networkFeeSource": { "chain": "polygon" },
+      "networkFeeUSD": { "min": 0.02, "max": 0.02, "value": 0.02 },
+      "_fxConversionPoint": "At Coins Pro (USDT/PHP)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDT on Polygon",
+        "offRamp": "Coins Pro",
+        "settlement": "InstaPay / GCash"
+      },
+      "_speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~10 sec (Polygon)",
+        "offRamp": "~1–5 min (GCash/InstaPay)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-PHP" },
+      "offRampFeePercent": {
+        "min": 0.1,
+        "max": 0.15,
+        "value": 0.15
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0.08,
+        "value": 0.08
+      }
+    },
+    "usdt_eth_card": {
+      "_name": "USDT (Polygon, Card)",
+      "_networkFeeSource": { "chain": "polygon" },
+      "networkFeeUSD": { "min": 0.02, "max": 0.02, "value": 0.02 },
+      "_fxConversionPoint": "At Coins Pro (USDT/PHP)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDT on Polygon",
+        "offRamp": "Coins Pro",
+        "settlement": "InstaPay / GCash"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~10 sec (Polygon)",
+        "offRamp": "~1–5 min (GCash/InstaPay)"
+      },
+      "_fxRateSource": { "market": "coingecko", "instrument": "USDT-PHP" },
+      "offRampFeePercent": {
+        "min": 0.1,
+        "max": 0.15,
+        "value": 0.15
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0.08,
+        "value": 0.08
+      }
+    },
+    "bitcoin_ach_buy_sell": {
+      "_fxConversionPoint": "At Coins Pro (BTC/PHP)",
+      "_providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "BTC on Mainnet",
+        "offRamp": "Coins Pro",
+        "settlement": "InstaPay / GCash"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "~1–5 min (GCash/InstaPay)"
+      },
+      "offRampFeePercent": {
+        "min": 0.1,
+        "max": 0.15,
+        "value": 0.15
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0.08,
+        "value": 0.08
+      }
+    },
+    "bitcoin_card_route": {
+      "_fxConversionPoint": "At Coins Pro (BTC/PHP)",
+      "_providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "BTC on Mainnet",
+        "offRamp": "Coins Pro",
+        "settlement": "InstaPay / GCash"
+      },
+      "_speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "~1–5 min (GCash/InstaPay)"
+      },
+      "offRampFeePercent": {
+        "min": 0.1,
+        "max": 0.15,
+        "value": 0.15
+      },
+      "offRampFeeUSD": {
+        "min": 0,
+        "max": 0.08,
+        "value": 0.08
+      }
+    },
+    "bank_wire_international": {
+      "_source": "Philippines-specific adjustment: BPI incoming wire confirmed at $6.50 (bpi.com.ph/personal/bank/fees/inward-remittance); other Philippine banks ~$5–$20. FX spread tightened to 3–5% (typical US→PH SWIFT range). Base send fee ($25–$55) unchanged.",
+      "receiveFeeUSD": {
+        "min": 5,
+        "max": 20,
+        "value": 12
+      },
+      "fxSpreadPercent": {
+        "min": 3,
+        "max": 5,
+        "value": 4
+      }
+    },
+    "paypal_international": {
+      "_source": "PayPal fee schedule 2025. Philippines-specific: recipients pay ~4% incoming fee on foreign currency conversion; both sender and recipient require PayPal accounts. No BSP/RBI-style wallet restrictions.",
+      "fxSpreadPercent": {
+        "min": 3.0,
+        "max": 4.0,
+        "value": 3.5
+      },
+      "additionalFeesPercent": {
+        "min": 4.0,
+        "max": 4.0,
+        "value": 4.0,
+        "description": "Philippines recipient fee (~4% charged by PayPal to recipient)"
+      }
+    }
+  }
+}

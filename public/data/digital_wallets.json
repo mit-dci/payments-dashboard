@@ -1,0 +1,140 @@
+{
+  "category": "digital_wallets",
+  "baseCurrency": "USD",
+  "methods": [
+    {
+      "id": "venmo_us",
+      "name": "Venmo (US only)",
+      "availability": "US only",
+      "fxConversionPoint": "N/A (domestic)",
+      "fees": {
+        "sendFeeUSD" : {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        }
+      },
+      "speed": "Instant",
+      "totalCostOn1000USD": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "maxLimitUSD": {
+        "min": 299.99,
+        "max": 60000,
+        "note": "Per week"
+      }
+    },
+    {
+      "id": "cash_app_us",
+      "name": "Cash App (US only)",
+      "availability": "US only",
+      "fxConversionPoint": "N/A (domestic)",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        }
+      },
+      "speed": "Instant",
+      "totalCostOn1000USD": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "maxLimitUSD": {
+        "min": 1000,
+        "max": 10000,
+        "note": "Per week"
+      }
+    },
+    {
+      "id": "paypal_domestic",
+      "name": "PayPal (Domestic)",
+      "availability": "Domestic only",
+      "fxConversionPoint": "N/A (domestic)",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        }
+      },
+      "speed": "Instant or minutes",
+      "totalCostOn1000USD": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "maxLimitUSD": {
+        "approx": 10000,
+        "note": "Varies by account type"
+      }
+    },
+    {
+      "id": "paypal_international",
+      "name": "PayPal (International)",
+      "availability": "International",
+      "fxConversionPoint": "At PayPal (markup applied)",
+      "fees": {
+        "sendFeePercent": {
+          "min": 5,
+          "max": 5,
+          "value": 5,
+          "minFeeUSD": 0.99,
+          "maxFeeUSD": 4.99
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 4,
+          "max": 4,
+          "value": 4
+        }
+      },
+      "speed": "Hours or longer",
+      "totalCostOn1000USD": {
+        "approx": 45,
+        "note": "Includes percentage fee and FX spread"
+      },
+      "maxLimitUSD": {
+        "note": "Few thousands per day"
+      }
+    }
+  ]
+}

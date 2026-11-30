@@ -1,0 +1,1859 @@
+{
+  "category": "traditional_methods",
+  "baseCurrency": "USD",
+  "methods": [
+    {
+      "id": "bank_wire_domestic",
+      "name": "Bank Wire (Domestic)",
+      "availability": "US only",
+      "fxConversionPoint": "N/A (domestic)",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 15,
+          "max": 35,
+          "value": 25
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 15,
+          "value": 10
+        },
+        "fxSpreadPercent": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "additionalFeesUSD": {
+          "description": "None",
+          "value": 0
+        }
+      },
+      "speed": "Less than 24 hours",
+      "totalCostOn1000USD": {
+        "min": 25,
+        "max": 55,
+        "value": 35
+      },
+      "maxLimitUSD": {
+        "min": 25000,
+        "max": 100000,
+        "note": "Depends on bank"
+      }
+    },
+    {
+      "id": "bank_wire_international",
+      "name": "Bank Wire (International)",
+      "availability": "International",
+      "fxConversionPoint": "At receiving bank",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 25,
+          "max": 55,
+          "value": 40
+        },
+        "receiveFeeUSD": {
+          "min": 10,
+          "max": 25,
+          "value": 15
+        },
+        "fxSpreadPercent": {
+          "min": 3,
+          "max": 6,
+          "value": 4.5
+        },
+        "swiftFeeUSD": {
+          "description": "SWIFT intermediary fees",
+          "value": 15
+        }
+      },
+      "speed": "3–5 days",
+      "totalCostOn1000USD": {
+        "min": 60,
+        "max": 100,
+        "value": 115
+      },
+      "maxLimitUSD": {
+        "min": 10000,
+        "max": 250000,
+        "note": "Depends on bank"
+      }
+    },
+    {
+      "id": "bank_of_america_wire_mx",
+      "name": "Bank of America",
+      "availability": "International",
+      "corridors": [
+        "US-MX"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://info.bankofamerica.com/en/digital-banking/wire-transfers",
+      "fxConversionPoint": "At Bank of America (~3% FX spread built into its rate; not publicly disclosed). $0 wire fee when sent in MXN.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "No BofA wire fee when sent in foreign currency; the markup is in BofA's exchange rate"
+        },
+        "receiveFeeUSD": {
+          "min": 15,
+          "max": 30,
+          "value": 20
+        },
+        "fxSpreadPercent": {
+          "min": 2,
+          "max": 4,
+          "value": 3
+        }
+      },
+      "speed": "1–2 days",
+      "totalCostOn1000USD": {
+        "min": 20,
+        "max": 40,
+        "value": 30
+      }
+    },
+    {
+      "id": "chase_wire_mx",
+      "name": "Chase",
+      "availability": "International",
+      "corridors": [
+        "US-MX"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.chase.com/personal/fees/total-checking",
+      "fxConversionPoint": "At Chase (~3–5% FX spread; not publicly disclosed). $5 online wire fee when sent in MXN, $0 at $5,000+.",
+      "fees": {
+        "sendFeeUSD": {
+          "description": "Chase online FX wire (sent in foreign currency): $5, or $0 when the amount is $5,000 or more",
+          "tiers": [
+            {
+              "maxAmount": 4999,
+              "min": 5,
+              "max": 5,
+              "value": 5
+            },
+            {
+              "maxAmount": 10000,
+              "min": 0,
+              "max": 0,
+              "value": 0
+            }
+          ]
+        },
+        "receiveFeeUSD": {
+          "min": 15,
+          "max": 30,
+          "value": 20
+        },
+        "fxSpreadPercent": {
+          "min": 3,
+          "max": 5,
+          "value": 4
+        }
+      },
+      "speed": "1–2 days",
+      "totalCostOn1000USD": {
+        "min": 35,
+        "max": 55,
+        "value": 45
+      }
+    },
+    {
+      "id": "bank_of_america_wire_do",
+      "name": "Bank of America",
+      "availability": "International",
+      "corridors": [
+        "US-DO"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "USD",
+      "source": "https://www.bankofamerica.com/deposits/wire-transfers/",
+      "fxConversionPoint": "At Bank of America (~3–5% FX spread; not publicly disclosed)",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 45,
+          "max": 45,
+          "value": 45
+        },
+        "receiveFeeUSD": {
+          "min": 16,
+          "max": 16,
+          "value": 16
+        },
+        "fxSpreadPercent": {
+          "min": 3,
+          "max": 5,
+          "value": 4
+        }
+      },
+      "speed": "1–2 days",
+      "totalCostOn1000USD": {
+        "min": 91,
+        "max": 111,
+        "value": 101
+      }
+    },
+    {
+      "id": "chase_wire_do",
+      "name": "Chase",
+      "availability": "International",
+      "corridors": [
+        "US-DO"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "USD",
+      "source": "https://www.chase.com/digital/wire-transfer/faqs",
+      "fxConversionPoint": "At Chase (~3–5% FX spread; not publicly disclosed)",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 40,
+          "max": 40,
+          "value": 40
+        },
+        "receiveFeeUSD": {
+          "min": 15,
+          "max": 15,
+          "value": 15
+        },
+        "fxSpreadPercent": {
+          "min": 3,
+          "max": 5,
+          "value": 4
+        }
+      },
+      "speed": "1–2 days",
+      "totalCostOn1000USD": {
+        "min": 85,
+        "max": 105,
+        "value": 95
+      }
+    },
+    {
+      "id": "bank_of_america_wire_id",
+      "name": "Bank of America",
+      "availability": "International",
+      "corridors": [
+        "US-ID"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "IDR",
+      "source": "https://info.bankofamerica.com/en/digital-banking/wire-transfers",
+      "fxConversionPoint": "At Bank of America (~4–7% FX spread built into its rate; not publicly disclosed). $0 wire fee when sent in IDR.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "No BofA wire fee when sent in foreign currency; the markup is in BofA's exchange rate"
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 10,
+          "value": 5
+        },
+        "fxSpreadPercent": {
+          "min": 4,
+          "max": 7,
+          "value": 5
+        }
+      },
+      "speed": "1–2 days",
+      "totalCostOn1000USD": {
+        "min": 45,
+        "max": 80,
+        "value": 55
+      }
+    },
+    {
+      "id": "chase_wire_id",
+      "name": "Chase",
+      "availability": "International",
+      "corridors": [
+        "US-ID"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "IDR",
+      "source": "https://www.chase.com/personal/fees/total-checking",
+      "fxConversionPoint": "At Chase (~3–6% FX spread; not publicly disclosed). $5 online wire fee when sent in IDR, $0 at $5,000+.",
+      "fees": {
+        "sendFeeUSD": {
+          "description": "Chase online FX wire (sent in foreign currency): $5, or $0 when the amount is $5,000 or more",
+          "tiers": [
+            {
+              "maxAmount": 4999,
+              "min": 5,
+              "max": 5,
+              "value": 5
+            },
+            {
+              "maxAmount": 10000,
+              "min": 0,
+              "max": 0,
+              "value": 0
+            }
+          ]
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 10,
+          "value": 5
+        },
+        "fxSpreadPercent": {
+          "min": 3,
+          "max": 6,
+          "value": 5
+        }
+      },
+      "speed": "1–2 days",
+      "totalCostOn1000USD": {
+        "min": 50,
+        "max": 85,
+        "value": 60
+      }
+    },
+    {
+      "id": "bank_of_america_wire_ar",
+      "name": "Bank of America",
+      "availability": "International",
+      "corridors": [
+        "US-AR"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "ARS",
+      "source": "https://info.bankofamerica.com/en/digital-banking/wire-transfers",
+      "fxConversionPoint": "At Bank of America (~5–8% FX spread for ARS built into its rate; not publicly disclosed). $0 wire fee when sent in ARS.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "No BofA wire fee when sent in foreign currency; the markup is in BofA's exchange rate"
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 15,
+          "value": 10
+        },
+        "fxSpreadPercent": {
+          "min": 5,
+          "max": 8,
+          "value": 6
+        }
+      },
+      "speed": "1–2 days",
+      "totalCostOn1000USD": {
+        "min": 55,
+        "max": 95,
+        "value": 70
+      }
+    },
+    {
+      "id": "chase_wire_ar",
+      "name": "Chase",
+      "availability": "International",
+      "corridors": [
+        "US-AR"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "ARS",
+      "source": "https://www.chase.com/personal/fees/total-checking",
+      "fxConversionPoint": "At Chase (~4.5–7.5% FX spread for ARS; not publicly disclosed). $5 online wire fee when sent in ARS, $0 at $5,000+.",
+      "fees": {
+        "sendFeeUSD": {
+          "description": "Chase online FX wire (sent in foreign currency): $5, or $0 when the amount is $5,000 or more",
+          "tiers": [
+            {
+              "maxAmount": 4999,
+              "min": 5,
+              "max": 5,
+              "value": 5
+            },
+            {
+              "maxAmount": 10000,
+              "min": 0,
+              "max": 0,
+              "value": 0
+            }
+          ]
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 15,
+          "value": 10
+        },
+        "fxSpreadPercent": {
+          "min": 4.5,
+          "max": 7.5,
+          "value": 5.5
+        }
+      },
+      "speed": "1–2 days",
+      "totalCostOn1000USD": {
+        "min": 55,
+        "max": 95,
+        "value": 70
+      }
+    },
+    {
+      "id": "bank_of_america_wire_ng",
+      "name": "Bank of America",
+      "availability": "International",
+      "corridors": [
+        "US-NG"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "NGN",
+      "source": "https://info.bankofamerica.com/en/digital-banking/wire-transfers",
+      "fxConversionPoint": "At the receiving Nigerian bank (~4–7% FX spread; not publicly disclosed). USD-only wires to Nigeria, so the $45 USD wire fee applies. Recipient bank fees not published.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 45,
+          "max": 45,
+          "value": 45
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 4,
+          "max": 7,
+          "value": 5
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 85,
+        "max": 115,
+        "value": 95
+      }
+    },
+    {
+      "id": "chase_wire_ng",
+      "name": "Chase",
+      "availability": "International",
+      "corridors": [
+        "US-NG"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "NGN",
+      "source": "https://www.chase.com/personal/fees/total-checking",
+      "fxConversionPoint": "At the receiving Nigerian bank (~4–7% FX spread; not publicly disclosed). Sent as a USD wire ($40 online). Recipient bank fees in Nigeria not published.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 40,
+          "max": 40,
+          "value": 40
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 4,
+          "max": 7,
+          "value": 5
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 80,
+        "max": 110,
+        "value": 90
+      }
+    },
+    {
+      "id": "bank_of_america_wire_in",
+      "name": "Bank of America",
+      "availability": "International",
+      "corridors": [
+        "US-IN"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://info.bankofamerica.com/en/digital-banking/wire-transfers",
+      "fxConversionPoint": "At Bank of America (~3% exchange rate markup stated in fee schedule; waived for Preferred Rewards Platinum+ members). $0 wire fee when sent in INR.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "No BofA wire fee when sent in foreign currency; the markup is in BofA's exchange rate"
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 12,
+          "value": 8,
+          "description": "Indian bank incoming SWIFT fee (~₹500–₹1,000; charged by recipient's bank)"
+        },
+        "fxSpreadPercent": {
+          "min": 2,
+          "max": 4,
+          "value": 3
+        },
+        "swiftFeeUSD": {
+          "description": "SWIFT correspondent/intermediary fee (deducted in transit by correspondent banks)",
+          "min": 10,
+          "max": 25,
+          "value": 15
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 35,
+        "max": 77,
+        "value": 53
+      }
+    },
+    {
+      "id": "chase_wire_in",
+      "name": "Chase · Online FX Wire",
+      "availability": "International",
+      "corridors": [
+        "US-IN"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.chase.com/personal/fees/total-checking",
+      "fxConversionPoint": "At Chase (~3% FX markup on INR; observed 2.94% on $1,000 via Wise Apr 2026). $0 fee for transfers ≥$5,000. Routes directly — no SWIFT correspondent deduction",
+      "fees": {
+        "sendFeeUSD": {
+          "description": "Chase online FX wire (sent in foreign currency): $5, or $0 when the amount is $5,000 or more",
+          "tiers": [
+            {
+              "maxAmount": 4999,
+              "min": 5,
+              "max": 5,
+              "value": 5
+            },
+            {
+              "maxAmount": 10000,
+              "min": 0,
+              "max": 0,
+              "value": 0
+            }
+          ]
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 12,
+          "value": 8,
+          "description": "Indian bank incoming SWIFT fee (~₹500–₹1,000; charged by recipient's bank)"
+        },
+        "fxSpreadPercent": {
+          "min": 2,
+          "max": 4,
+          "value": 3
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 30,
+        "max": 57,
+        "value": 43
+      }
+    },
+    {
+      "id": "bank_of_america_wire_ph",
+      "name": "Bank of America",
+      "availability": "International",
+      "corridors": [
+        "US-PH"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.bankofamerica.com/deposits/wire-transfers/",
+      "fxConversionPoint": "At receiving Philippine bank (~3% estimated; BofA standard USD wire). PHP foreign currency wire also available: $0 fee, ~3.17% BofA FX markup (Wise USD→PHP comparison).",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 45,
+          "max": 45,
+          "value": 45
+        },
+        "receiveFeeUSD": {
+          "min": 6.5,
+          "max": 15,
+          "value": 10
+        },
+        "fxSpreadPercent": {
+          "min": 3,
+          "max": 4,
+          "value": 3
+        }
+      },
+      "speed": "1–2 days",
+      "totalCostOn1000USD": {
+        "min": 81.5,
+        "max": 100,
+        "value": 85
+      }
+    },
+    {
+      "id": "chase_wire_ph",
+      "name": "Chase",
+      "availability": "International",
+      "corridors": [
+        "US-PH"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.chase.com/personal/fees/total-checking",
+      "fxConversionPoint": "At Chase (~4–7% FX spread; not publicly disclosed for PHP). $5 online wire fee when sent in PHP, $0 at $5,000+.",
+      "fees": {
+        "sendFeeUSD": {
+          "description": "Chase online FX wire (sent in foreign currency): $5, or $0 when the amount is $5,000 or more",
+          "tiers": [
+            {
+              "maxAmount": 4999,
+              "min": 5,
+              "max": 5,
+              "value": 5
+            },
+            {
+              "maxAmount": 10000,
+              "min": 0,
+              "max": 0,
+              "value": 0
+            }
+          ]
+        },
+        "receiveFeeUSD": {
+          "min": 6.5,
+          "max": 15,
+          "value": 10
+        },
+        "fxSpreadPercent": {
+          "min": 4,
+          "max": 7,
+          "value": 5
+        }
+      },
+      "speed": "1–2 days",
+      "totalCostOn1000USD": {
+        "min": 51.5,
+        "max": 90,
+        "value": 65
+      }
+    },
+    {
+      "id": "bank_of_america_wire_br",
+      "name": "Bank of America",
+      "availability": "International",
+      "corridors": [
+        "US-BR"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://remittanceprices.worldbank.org/corridor/United%20States/Brazil",
+      "fxConversionPoint": "At Bank of America (1.18%–5.40% FX spread; $0 fee for foreign currency / BRL wire)",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 1.18,
+          "max": 5.4,
+          "value": 1.18
+        }
+      },
+      "speed": "2 days",
+      "totalCostOn1000USD": {
+        "min": 11.8,
+        "max": 54.0,
+        "value": 11.8
+      }
+    },
+    {
+      "id": "wells_fargo_expresssend_mx",
+      "name": "Wells Fargo · ExpressSend",
+      "availability": "International · ExpressSend (bank credit / cash pickup)",
+      "corridors": [
+        "US-MX"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.wellsfargo.com/international-remittances/limits/ · https://www.wellsfargo.com/online-banking/service-fees/",
+      "fxConversionPoint": "At Wells Fargo ExpressSend — World Bank Remittance Prices USA→MX ExpressSend margin ~1.02–1.73%",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 6,
+          "max": 6,
+          "value": 6,
+          "description": "ExpressSend MX transfer fee (Wells Fargo fee schedule)"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 1.02,
+          "max": 1.73,
+          "value": 1.02
+        }
+      },
+      "speed": "Minutes–2 days",
+      "totalCostOn1000USD": {
+        "min": 16.2,
+        "max": 23.3,
+        "value": 16.2
+      },
+      "maxLimitUSD": {
+        "min": 1500,
+        "max": 5000,
+        "note": "Typical $1,500/day credit per RNM; service-wide $5,000/day · $12,500/30 days. Min $25."
+      },
+      "minAmountUSD": 25,
+      "maxAmountUSD": 5000,
+      "receiveNote": "RNMs: BBVA ($1,500/day credit, $650 cash), Santander ($1,500/day credit), Banorte ($1,500/day credit, $1,000 cash), Telecomm ($1,500 cash), Soriana ($1,000 cash), Farmacias Guadalajara / Bodega Aurrera / Walmart ($500 cash).",
+      "providerFlow": {
+        "onRamp": "Wells Fargo account",
+        "network": "ExpressSend",
+        "offRamp": "BBVA / Santander / Banorte / retail RNMs",
+        "settlement": "Credit to account or cash pickup"
+      }
+    },
+    {
+      "id": "wells_fargo_expresssend_do",
+      "name": "Wells Fargo · ExpressSend",
+      "availability": "International · ExpressSend (cash pickup only)",
+      "corridors": [
+        "US-DO"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.wellsfargo.com/international-remittances/limits/ · https://www.wellsfargo.com/online-banking/service-fees/",
+      "fxConversionPoint": "At Wells Fargo ExpressSend — ExpressSend FX markup not separately disclosed; ~1–1.5% estimated (aligned to other ExpressSend corridors)",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 5,
+          "max": 5,
+          "value": 5,
+          "description": "ExpressSend DO transfer fee (Wells Fargo fee schedule)"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 1.0,
+          "max": 1.5,
+          "value": 1.25
+        }
+      },
+      "speed": "Minutes–1 day",
+      "totalCostOn1000USD": {
+        "min": 15.0,
+        "max": 20.0,
+        "value": 17.5
+      },
+      "maxLimitUSD": {
+        "min": 1500,
+        "max": 5000,
+        "note": "$1,500/day cash pickup · $12,500/30 days; service-wide $5,000/day. Min $25."
+      },
+      "minAmountUSD": 25,
+      "maxAmountUSD": 5000,
+      "receiveNote": "RNMs: Banco BHD León and Banreservas — cash pickup only (no credit-to-account).",
+      "providerFlow": {
+        "onRamp": "Wells Fargo account",
+        "network": "ExpressSend",
+        "offRamp": "Banco BHD León / Banreservas",
+        "settlement": "Cash pickup only"
+      }
+    },
+    {
+      "id": "wells_fargo_expresssend_gt",
+      "name": "Wells Fargo · ExpressSend",
+      "availability": "International · ExpressSend (Banrural / BI / G&T)",
+      "corridors": [
+        "US-GT"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.wellsfargo.com/international-remittances/limits/ · https://www.wellsfargo.com/online-banking/service-fees/",
+      "fxConversionPoint": "At Wells Fargo ExpressSend — World Bank Remittance Prices USA→GT ExpressSend margin 0.86–1.09%",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 5,
+          "max": 5,
+          "value": 5,
+          "description": "ExpressSend GT transfer fee (Wells Fargo fee schedule)"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 0.86,
+          "max": 1.09,
+          "value": 0.86
+        }
+      },
+      "speed": "Minutes–2 days",
+      "totalCostOn1000USD": {
+        "min": 13.6,
+        "max": 15.9,
+        "value": 13.6
+      },
+      "maxLimitUSD": {
+        "min": 1500,
+        "max": 5000,
+        "note": "$1,500/day per RNM; service-wide $5,000/day · $12,500/30 days (G&T 30-day lower). Min $25."
+      },
+      "minAmountUSD": 25,
+      "maxAmountUSD": 5000,
+      "receiveNote": "RNMs: Banrural and Banco Industrial ($1,500/day cash or credit; $12,500/30 days). G&T Continental ($1,500/day; 30-day $5,000 cash / $9,375 credit).",
+      "providerFlow": {
+        "onRamp": "Wells Fargo account",
+        "network": "ExpressSend",
+        "offRamp": "Banrural / Banco Industrial / G&T Continental",
+        "settlement": "Credit to account or cash pickup"
+      }
+    },
+    {
+      "id": "wells_fargo_expresssend_in",
+      "name": "Wells Fargo · ExpressSend",
+      "availability": "International · ExpressSend (ICICI / HDFC / Axis credit)",
+      "corridors": [
+        "US-IN"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.wellsfargo.com/international-remittances/limits/ · https://www.wellsfargo.com/online-banking/service-fees/",
+      "fxConversionPoint": "At Wells Fargo ExpressSend — ExpressSend FX markup not separately disclosed; ~1–1.5% estimated. Credit to ICICI / HDFC / Axis only.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 3,
+          "max": 3,
+          "value": 3,
+          "description": "ExpressSend IN transfer fee (Wells Fargo fee schedule)"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 1.0,
+          "max": 1.5,
+          "value": 1.25
+        }
+      },
+      "speed": "Minutes–1 day",
+      "totalCostOn1000USD": {
+        "min": 13.0,
+        "max": 18.0,
+        "value": 15.5
+      },
+      "maxLimitUSD": {
+        "min": 5000,
+        "max": 5000,
+        "note": "$5,000/day credit · $12,500/30 days (also service-wide daily cap). Min $25."
+      },
+      "minAmountUSD": 25,
+      "maxAmountUSD": 5000,
+      "receiveNote": "RNMs: ICICI Bank, HDFC Bank, Axis Bank — credit to account only (no cash pickup).",
+      "providerFlow": {
+        "onRamp": "Wells Fargo account",
+        "network": "ExpressSend",
+        "offRamp": "ICICI / HDFC / Axis",
+        "settlement": "Credit to account only"
+      }
+    },
+    {
+      "id": "wells_fargo_expresssend_ph",
+      "name": "Wells Fargo · ExpressSend",
+      "availability": "International · ExpressSend (bank credit / cash pickup)",
+      "corridors": [
+        "US-PH"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.wellsfargo.com/international-remittances/limits/ · https://www.wellsfargo.com/online-banking/service-fees/",
+      "fxConversionPoint": "At Wells Fargo ExpressSend — World Bank Remittance Prices USA→PH: fee $5, exchange-rate margin 1.34–1.71% (obs. 1.43%)",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 5,
+          "max": 5,
+          "value": 5,
+          "description": "ExpressSend PH transfer fee (Wells Fargo fee schedule)"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 1.34,
+          "max": 1.71,
+          "value": 1.43
+        }
+      },
+      "speed": "Minutes–2 days",
+      "totalCostOn1000USD": {
+        "min": 18.4,
+        "max": 22.1,
+        "value": 19.3
+      },
+      "maxLimitUSD": {
+        "min": 3000,
+        "max": 5000,
+        "note": "$3,000/day bank credit typical; service-wide $5,000/day · $12,500/30 days. Min $25."
+      },
+      "minAmountUSD": 25,
+      "maxAmountUSD": 5000,
+      "receiveNote": "RNMs: Metrobank ($3,000/day credit only); BPI, BDO Unibank, PNB ($3,000/day cash or credit); M Lhuillier / Cebuana Lhuillier ($1,000/day cash). All listed RNMs: $12,500/30 days.",
+      "providerFlow": {
+        "onRamp": "Wells Fargo account",
+        "network": "ExpressSend",
+        "offRamp": "Metrobank / BPI / BDO / PNB / Lhuillier",
+        "settlement": "Credit to account or cash pickup"
+      }
+    },
+    {
+      "id": "wells_fargo_wire_mx",
+      "name": "Wells Fargo",
+      "availability": "International",
+      "corridors": [
+        "US-MX"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.wellsfargo.com/online-banking/service-fees/ · https://www.bestexchangerates.com/rates/wells-fargo-bank-usd-to-mxn",
+      "fxConversionPoint": "Digital international wire in foreign currency: $0 transfer fee. BestExchangeRates Wells Fargo Bank USD→MXN ~7.3% below mid-market. USD digital alternative: $25.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Consumer digital international wire in foreign currency ($0); USD digital is $25"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 6.5,
+          "max": 8.0,
+          "value": 7.3,
+          "description": "BestExchangeRates Wells Fargo Bank USD→MXN ~7.3% below mid-market"
+        }
+      },
+      "speed": "1–5 days",
+      "totalCostOn1000USD": {
+        "min": 65.0,
+        "max": 80.0,
+        "value": 73.0
+      }
+    },
+    {
+      "id": "wells_fargo_wire_ph",
+      "name": "Wells Fargo",
+      "availability": "International",
+      "corridors": [
+        "US-PH"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.wellsfargo.com/online-banking/service-fees/ · https://www.bestexchangerates.com/rates/wells-fargo-bank-usd-to-php",
+      "fxConversionPoint": "Digital international wire in foreign currency: $0 transfer fee. BestExchangeRates Wells Fargo Bank USD→PHP ~6.6% below mid-market (57.22 vs 61.25). USD digital alternative: $25.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Consumer digital international wire in foreign currency ($0); USD digital is $25"
+        },
+        "receiveFeeUSD": {
+          "min": 6.5,
+          "max": 15,
+          "value": 10
+        },
+        "fxSpreadPercent": {
+          "min": 6.0,
+          "max": 7.5,
+          "value": 6.6,
+          "description": "BestExchangeRates Wells Fargo Bank USD→PHP ~6.6% below mid-market (57.22 vs 61.25)"
+        }
+      },
+      "speed": "1–5 days",
+      "totalCostOn1000USD": {
+        "min": 66.5,
+        "max": 90.0,
+        "value": 76.0
+      }
+    },
+    {
+      "id": "wells_fargo_wire_in",
+      "name": "Wells Fargo",
+      "availability": "International",
+      "corridors": [
+        "US-IN"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.wellsfargo.com/online-banking/service-fees/ · https://www.bestexchangerates.com/rates/wells-fargo-bank-usd-to-inr-foreign-transfers",
+      "fxConversionPoint": "Digital international wire in foreign currency: $0 transfer fee. BestExchangeRates Wells Fargo Bank USD→INR ~9.3% below mid-market (86.56 vs 95.42). USD digital alternative: $25.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Consumer digital international wire in foreign currency ($0); USD digital is $25"
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 12,
+          "value": 8
+        },
+        "fxSpreadPercent": {
+          "min": 8.5,
+          "max": 10.5,
+          "value": 9.3,
+          "description": "BestExchangeRates Wells Fargo Bank USD→INR ~9.3% below mid-market (86.56 vs 95.42)"
+        }
+      },
+      "speed": "1–5 days",
+      "totalCostOn1000USD": {
+        "min": 90.0,
+        "max": 117.0,
+        "value": 101.0
+      }
+    },
+    {
+      "id": "wells_fargo_wire_gt",
+      "name": "Wells Fargo",
+      "availability": "International",
+      "corridors": [
+        "US-GT"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.wellsfargo.com/online-banking/service-fees/",
+      "fxConversionPoint": "Digital international wire in foreign currency: $0 transfer fee. Wells digital FC wire FX markup not published; ~6–8% estimated from Wells bank FX on peer LATAM corridors. USD digital alternative: $25.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Consumer digital international wire in foreign currency ($0); USD digital is $25"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 6.0,
+          "max": 8.0,
+          "value": 7.0,
+          "description": "Wells digital FC wire FX markup not published; ~6–8% estimated from Wells bank FX on peer LATAM corridors"
+        }
+      },
+      "speed": "1–5 days",
+      "totalCostOn1000USD": {
+        "min": 60.0,
+        "max": 80.0,
+        "value": 70.0
+      }
+    },
+    {
+      "id": "wells_fargo_wire_do",
+      "name": "Wells Fargo",
+      "availability": "International",
+      "corridors": [
+        "US-DO"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "USD",
+      "source": "https://www.wellsfargo.com/online-banking/service-fees/",
+      "fxConversionPoint": "Digital international wire in USD: $25 transfer fee. USD digital international wire ($25). DR often receives USD; modest FX if converted to DOP. Foreign-currency digital alternative: $0 + FX markup.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 25,
+          "max": 25,
+          "value": 25,
+          "description": "Consumer digital international wire in USD ($25); foreign-currency digital is $0"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 0.0,
+          "max": 2.0,
+          "value": 0.5,
+          "description": "USD digital international wire ($25). DR often receives USD; modest FX if converted to DOP"
+        }
+      },
+      "speed": "1–5 days",
+      "totalCostOn1000USD": {
+        "min": 25.0,
+        "max": 45.0,
+        "value": 30.0
+      }
+    },
+    {
+      "id": "wells_fargo_wire_br",
+      "name": "Wells Fargo",
+      "availability": "International",
+      "corridors": [
+        "US-BR"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.wellsfargo.com/online-banking/service-fees/",
+      "fxConversionPoint": "Digital international wire in foreign currency: $0 transfer fee. Wells digital FC wire FX markup not published; ~5–7.5% estimated from Wells bank FX on peer corridors. USD digital alternative: $25.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Consumer digital international wire in foreign currency ($0); USD digital is $25"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 5.0,
+          "max": 7.5,
+          "value": 6.0,
+          "description": "Wells digital FC wire FX markup not published; ~5–7.5% estimated from Wells bank FX on peer corridors"
+        }
+      },
+      "speed": "1–5 days",
+      "totalCostOn1000USD": {
+        "min": 50.0,
+        "max": 75.0,
+        "value": 60.0
+      }
+    },
+    {
+      "id": "wells_fargo_wire_tr",
+      "name": "Wells Fargo",
+      "availability": "International",
+      "corridors": [
+        "US-TR"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.wellsfargo.com/online-banking/service-fees/",
+      "fxConversionPoint": "Digital international wire in foreign currency: $0 transfer fee. Wells digital FC wire FX markup not published; ~5–8% estimated. USD digital alternative: $25.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Consumer digital international wire in foreign currency ($0); USD digital is $25"
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 15,
+          "value": 10
+        },
+        "fxSpreadPercent": {
+          "min": 5.0,
+          "max": 8.0,
+          "value": 6.5,
+          "description": "Wells digital FC wire FX markup not published; ~5–8% estimated"
+        }
+      },
+      "speed": "1–5 days",
+      "totalCostOn1000USD": {
+        "min": 55.0,
+        "max": 95.0,
+        "value": 75.0
+      }
+    },
+    {
+      "id": "wells_fargo_wire_ar",
+      "name": "Wells Fargo",
+      "availability": "International",
+      "corridors": [
+        "US-AR"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "ARS",
+      "source": "https://www.wellsfargo.com/online-banking/service-fees/",
+      "fxConversionPoint": "Digital international wire in foreign currency: $0 transfer fee. Wells digital FC wire FX markup not published; ARS typically wider (~6–10%). USD digital alternative: $25.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Consumer digital international wire in foreign currency ($0); USD digital is $25"
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 15,
+          "value": 10
+        },
+        "fxSpreadPercent": {
+          "min": 6.0,
+          "max": 10.0,
+          "value": 8.0,
+          "description": "Wells digital FC wire FX markup not published; ARS typically wider (~6–10%)"
+        }
+      },
+      "speed": "1–5 days",
+      "totalCostOn1000USD": {
+        "min": 65.0,
+        "max": 115.0,
+        "value": 90.0
+      }
+    },
+    {
+      "id": "wells_fargo_wire_ng",
+      "name": "Wells Fargo",
+      "availability": "International",
+      "corridors": [
+        "US-NG"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "NGN",
+      "source": "https://www.wellsfargo.com/online-banking/service-fees/",
+      "fxConversionPoint": "Digital international wire in foreign currency: $0 transfer fee. Wells digital FC wire FX markup not published; NGN typically wider (~5–9%). USD digital alternative: $25.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Consumer digital international wire in foreign currency ($0); USD digital is $25"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 5.0,
+          "max": 9.0,
+          "value": 7.0,
+          "description": "Wells digital FC wire FX markup not published; NGN typically wider (~5–9%)"
+        }
+      },
+      "speed": "1–5 days",
+      "totalCostOn1000USD": {
+        "min": 50.0,
+        "max": 90.0,
+        "value": 70.0
+      }
+    },
+    {
+      "id": "wells_fargo_wire_id",
+      "name": "Wells Fargo",
+      "availability": "International",
+      "corridors": [
+        "US-ID"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "IDR",
+      "source": "https://www.wellsfargo.com/online-banking/service-fees/",
+      "fxConversionPoint": "Digital international wire in foreign currency: $0 transfer fee. Wells digital FC wire FX markup not published; ~5–8% estimated. USD digital alternative: $25.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Consumer digital international wire in foreign currency ($0); USD digital is $25"
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 10,
+          "value": 5
+        },
+        "fxSpreadPercent": {
+          "min": 5.0,
+          "max": 8.0,
+          "value": 6.5,
+          "description": "Wells digital FC wire FX markup not published; ~5–8% estimated"
+        }
+      },
+      "speed": "1–5 days",
+      "totalCostOn1000USD": {
+        "min": 55.0,
+        "max": 90.0,
+        "value": 70.0
+      }
+    },
+    {
+      "id": "citi_standard_mx",
+      "name": "Citi Standard Account",
+      "availability": "International · Citi Standard online (foreign currency)",
+      "corridors": [
+        "US-MX"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.citi.com/online-services/wire-transfers · https://www.bestexchangerates.com/rates/citibank-usd-to-mxn",
+      "fxConversionPoint": "Citi Standard Account — online foreign-currency wire: $0 transfer fee; exchange rate includes conversion commission. BestExchangeRates Citibank USD→MXN ~2.0% below mid-market. USD online alternative: $40 Standard.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Citi Standard online international wire in foreign currency — waived ($0). USD online alternative: $40 (screenshot citi.com/online-services/wire-transfers)"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 1.5,
+          "max": 3.0,
+          "value": 2.0,
+          "description": "BestExchangeRates Citibank USD→MXN ~2.0% below mid-market"
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 15.0,
+        "max": 30.0,
+        "value": 20.0
+      },
+      "maxLimitUSD": {
+        "min": 50000,
+        "max": 50000,
+        "note": "Citi Standard online: up to $50,000 per account per business day (USD domestic/international); foreign-currency up to $50,000 USD equivalent per transaction. Incoming wire $15 (into Citi US)."
+      },
+      "receiveNote": "Available via Citi Online / Citi Mobile to non-Citi beneficiary accounts internationally (SWIFT). Foreign-currency delivery depends on currencies Citi offers for the destination at send time; otherwise send USD ($40 Standard).",
+      "providerFlow": {
+        "onRamp": "Citi Standard checking/savings",
+        "network": "SWIFT / Citi online wire",
+        "offRamp": "Recipient bank (MXN)",
+        "settlement": "Credit to account"
+      }
+    },
+    {
+      "id": "citi_standard_in",
+      "name": "Citi Standard Account",
+      "availability": "International · Citi Standard online (foreign currency)",
+      "corridors": [
+        "US-IN"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.citi.com/online-services/wire-transfers · https://www.bestexchangerates.com/rates/citibank-usd-to-inr",
+      "fxConversionPoint": "Citi Standard Account — online foreign-currency wire: $0 transfer fee; exchange rate includes conversion commission. BestExchangeRates Citibank USD→INR ~4.8% below mid-market (90.79 vs 95.41). USD online alternative: $40 Standard.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Citi Standard online international wire in foreign currency — waived ($0). USD online alternative: $40 (screenshot citi.com/online-services/wire-transfers)"
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 12,
+          "value": 8,
+          "description": "Indian bank incoming SWIFT fee (~₹500–₹1,000; charged by recipient bank)"
+        },
+        "fxSpreadPercent": {
+          "min": 4.0,
+          "max": 6.0,
+          "value": 4.8,
+          "description": "BestExchangeRates Citibank USD→INR ~4.8% below mid-market (90.79 vs 95.41)"
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 45.0,
+        "max": 72.0,
+        "value": 56.0
+      },
+      "maxLimitUSD": {
+        "min": 50000,
+        "max": 50000,
+        "note": "Citi Standard online: up to $50,000 per account per business day (USD domestic/international); foreign-currency up to $50,000 USD equivalent per transaction. Incoming wire $15 (into Citi US)."
+      },
+      "receiveNote": "Available via Citi Online / Citi Mobile to non-Citi beneficiary accounts internationally (SWIFT). Foreign-currency delivery depends on currencies Citi offers for the destination at send time; otherwise send USD ($40 Standard).",
+      "providerFlow": {
+        "onRamp": "Citi Standard checking/savings",
+        "network": "SWIFT / Citi online wire",
+        "offRamp": "Recipient bank (INR)",
+        "settlement": "Credit to account"
+      }
+    },
+    {
+      "id": "citi_standard_ph",
+      "name": "Citi Standard Account",
+      "availability": "International · Citi Standard online (foreign currency)",
+      "corridors": [
+        "US-PH"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.citi.com/online-services/wire-transfers · https://www.bestexchangerates.com/rates/citibank-usd-to-php-foreign-transfers",
+      "fxConversionPoint": "Citi Standard Account — online foreign-currency wire: $0 transfer fee; exchange rate includes conversion commission. BestExchangeRates Citibank USD→PHP ~1.1% below mid-market (60.61 vs 61.27). USD online alternative: $40 Standard.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Citi Standard online international wire in foreign currency — waived ($0). USD online alternative: $40 (screenshot citi.com/online-services/wire-transfers)"
+        },
+        "receiveFeeUSD": {
+          "min": 6.5,
+          "max": 15,
+          "value": 10,
+          "description": "Philippine bank incoming remittance/wire fee (e.g. BPI ~$6.50; others ~$5–$20)"
+        },
+        "fxSpreadPercent": {
+          "min": 1.0,
+          "max": 2.0,
+          "value": 1.1,
+          "description": "BestExchangeRates Citibank USD→PHP ~1.1% below mid-market (60.61 vs 61.27)"
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 16.5,
+        "max": 35.0,
+        "value": 21.0
+      },
+      "maxLimitUSD": {
+        "min": 50000,
+        "max": 50000,
+        "note": "Citi Standard online: up to $50,000 per account per business day (USD domestic/international); foreign-currency up to $50,000 USD equivalent per transaction. Incoming wire $15 (into Citi US)."
+      },
+      "receiveNote": "Available via Citi Online / Citi Mobile to non-Citi beneficiary accounts internationally (SWIFT). Foreign-currency delivery depends on currencies Citi offers for the destination at send time; otherwise send USD ($40 Standard).",
+      "providerFlow": {
+        "onRamp": "Citi Standard checking/savings",
+        "network": "SWIFT / Citi online wire",
+        "offRamp": "Recipient bank (PHP)",
+        "settlement": "Credit to account"
+      }
+    },
+    {
+      "id": "citi_standard_br",
+      "name": "Citi Standard Account",
+      "availability": "International · Citi Standard online (foreign currency)",
+      "corridors": [
+        "US-BR"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.citi.com/online-services/wire-transfers · https://www.bestexchangerates.com/rates/citibank-usd-to-brl-foreign-transfers",
+      "fxConversionPoint": "Citi Standard Account — online foreign-currency wire: $0 transfer fee; exchange rate includes conversion commission. BestExchangeRates Citibank USD→BRL ~1.5% below mid-market (5.0804 vs 5.1578). USD online alternative: $40 Standard.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Citi Standard online international wire in foreign currency — waived ($0). USD online alternative: $40 (screenshot citi.com/online-services/wire-transfers)"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 1.0,
+          "max": 2.5,
+          "value": 1.5,
+          "description": "BestExchangeRates Citibank USD→BRL ~1.5% below mid-market (5.0804 vs 5.1578)"
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 10.0,
+        "max": 25.0,
+        "value": 15.0
+      },
+      "maxLimitUSD": {
+        "min": 50000,
+        "max": 50000,
+        "note": "Citi Standard online: up to $50,000 per account per business day (USD domestic/international); foreign-currency up to $50,000 USD equivalent per transaction. Incoming wire $15 (into Citi US)."
+      },
+      "receiveNote": "Available via Citi Online / Citi Mobile to non-Citi beneficiary accounts internationally (SWIFT). Foreign-currency delivery depends on currencies Citi offers for the destination at send time; otherwise send USD ($40 Standard).",
+      "providerFlow": {
+        "onRamp": "Citi Standard checking/savings",
+        "network": "SWIFT / Citi online wire",
+        "offRamp": "Recipient bank (BRL)",
+        "settlement": "Credit to account"
+      }
+    },
+    {
+      "id": "citi_standard_tr",
+      "name": "Citi Standard Account",
+      "availability": "International · Citi Standard online (foreign currency)",
+      "corridors": [
+        "US-TR"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.citi.com/online-services/wire-transfers · https://www.bestexchangerates.com/rates/usd-to-try/?amount=10000&mybank=CTB&type=foreign-transfers",
+      "fxConversionPoint": "Citi Standard Account — online foreign-currency wire: $0 transfer fee; exchange rate includes conversion commission. BestExchangeRates Citibank USD→TRY ~2.0% below mid-market (46.81 vs 47.76). USD online alternative: $40 Standard.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Citi Standard online international wire in foreign currency — waived ($0). USD online alternative: $40 (screenshot citi.com/online-services/wire-transfers)"
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 15,
+          "value": 10
+        },
+        "fxSpreadPercent": {
+          "min": 1.5,
+          "max": 3.0,
+          "value": 2.0,
+          "description": "BestExchangeRates Citibank USD→TRY ~2.0% below mid-market (46.81 vs 47.76)"
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 20.0,
+        "max": 45.0,
+        "value": 30.0
+      },
+      "maxLimitUSD": {
+        "min": 50000,
+        "max": 50000,
+        "note": "Citi Standard online: up to $50,000 per account per business day (USD domestic/international); foreign-currency up to $50,000 USD equivalent per transaction. Incoming wire $15 (into Citi US)."
+      },
+      "receiveNote": "Available via Citi Online / Citi Mobile to non-Citi beneficiary accounts internationally (SWIFT). Foreign-currency delivery depends on currencies Citi offers for the destination at send time; otherwise send USD ($40 Standard).",
+      "providerFlow": {
+        "onRamp": "Citi Standard checking/savings",
+        "network": "SWIFT / Citi online wire",
+        "offRamp": "Recipient bank (TRY)",
+        "settlement": "Credit to account"
+      }
+    },
+    {
+      "id": "citi_standard_id",
+      "name": "Citi Standard Account",
+      "availability": "International · Citi Standard online (foreign currency)",
+      "corridors": [
+        "US-ID"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.citi.com/online-services/wire-transfers · https://www.bestexchangerates.com/rates/citibank-usd-to-idr-foreign-transfers",
+      "fxConversionPoint": "Citi Standard Account — online foreign-currency wire: $0 transfer fee; exchange rate includes conversion commission. BestExchangeRates Citibank USD→IDR ~5.5% below mid-market (16,893 vs 17,876). USD online alternative: $40 Standard.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Citi Standard online international wire in foreign currency — waived ($0). USD online alternative: $40 (screenshot citi.com/online-services/wire-transfers)"
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 10,
+          "value": 5
+        },
+        "fxSpreadPercent": {
+          "min": 4.5,
+          "max": 7.0,
+          "value": 5.5,
+          "description": "BestExchangeRates Citibank USD→IDR ~5.5% below mid-market (16,893 vs 17,876)"
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 50.0,
+        "max": 80.0,
+        "value": 60.0
+      },
+      "maxLimitUSD": {
+        "min": 50000,
+        "max": 50000,
+        "note": "Citi Standard online: up to $50,000 per account per business day (USD domestic/international); foreign-currency up to $50,000 USD equivalent per transaction. Incoming wire $15 (into Citi US)."
+      },
+      "receiveNote": "Available via Citi Online / Citi Mobile to non-Citi beneficiary accounts internationally (SWIFT). Foreign-currency delivery depends on currencies Citi offers for the destination at send time; otherwise send USD ($40 Standard).",
+      "providerFlow": {
+        "onRamp": "Citi Standard checking/savings",
+        "network": "SWIFT / Citi online wire",
+        "offRamp": "Recipient bank (IDR)",
+        "settlement": "Credit to account"
+      }
+    },
+    {
+      "id": "citi_standard_ng",
+      "name": "Citi Standard Account",
+      "availability": "International · Citi Standard online (foreign currency)",
+      "corridors": [
+        "US-NG"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.citi.com/online-services/wire-transfers · https://www.bestexchangerates.com/rates/citibank-usd-to-ngn-foreign-transfers",
+      "fxConversionPoint": "Citi Standard Account — online foreign-currency wire: $0 transfer fee; exchange rate includes conversion commission. BestExchangeRates Citibank USD→NGN ~1.5% below mid-market (1,341.96 vs 1,362.4). USD online alternative: $40 Standard.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Citi Standard online international wire in foreign currency — waived ($0). USD online alternative: $40 (screenshot citi.com/online-services/wire-transfers)"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 1.0,
+          "max": 2.5,
+          "value": 1.5,
+          "description": "BestExchangeRates Citibank USD→NGN ~1.5% below mid-market (1,341.96 vs 1,362.4)"
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 10.0,
+        "max": 25.0,
+        "value": 15.0
+      },
+      "maxLimitUSD": {
+        "min": 50000,
+        "max": 50000,
+        "note": "Citi Standard online: up to $50,000 per account per business day (USD domestic/international); foreign-currency up to $50,000 USD equivalent per transaction. Incoming wire $15 (into Citi US)."
+      },
+      "receiveNote": "Available via Citi Online / Citi Mobile to non-Citi beneficiary accounts internationally (SWIFT). Foreign-currency delivery depends on currencies Citi offers for the destination at send time; otherwise send USD ($40 Standard).",
+      "providerFlow": {
+        "onRamp": "Citi Standard checking/savings",
+        "network": "SWIFT / Citi online wire",
+        "offRamp": "Recipient bank (NGN)",
+        "settlement": "Credit to account"
+      }
+    },
+    {
+      "id": "citi_standard_ar",
+      "name": "Citi Standard Account",
+      "availability": "International · Citi Standard online (foreign currency)",
+      "corridors": [
+        "US-AR"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.citi.com/online-services/wire-transfers · https://www.bestexchangerates.com/rates/citibank-usd-to-ars-foreign-transfers",
+      "fxConversionPoint": "Citi Standard Account — online foreign-currency wire: $0 transfer fee; exchange rate includes conversion commission. BestExchangeRates has no live Citibank USD→ARS quote; estimated ~4–7% bank FX band (ARS controls/volatility). USD online alternative: $40 Standard.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Citi Standard online international wire in foreign currency — waived ($0). USD online alternative: $40 (screenshot citi.com/online-services/wire-transfers)"
+        },
+        "receiveFeeUSD": {
+          "min": 5,
+          "max": 15,
+          "value": 10
+        },
+        "fxSpreadPercent": {
+          "min": 4.0,
+          "max": 7.0,
+          "value": 5.5,
+          "description": "BestExchangeRates has no live Citibank USD→ARS quote; estimated ~4–7% bank FX band (ARS controls/volatility)"
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 45.0,
+        "max": 85.0,
+        "value": 65.0
+      },
+      "maxLimitUSD": {
+        "min": 50000,
+        "max": 50000,
+        "note": "Citi Standard online: up to $50,000 per account per business day (USD domestic/international); foreign-currency up to $50,000 USD equivalent per transaction. Incoming wire $15 (into Citi US)."
+      },
+      "receiveNote": "Available via Citi Online / Citi Mobile to non-Citi beneficiary accounts internationally (SWIFT). Foreign-currency delivery depends on currencies Citi offers for the destination at send time; otherwise send USD ($40 Standard).",
+      "providerFlow": {
+        "onRamp": "Citi Standard checking/savings",
+        "network": "SWIFT / Citi online wire",
+        "offRamp": "Recipient bank (ARS)",
+        "settlement": "Credit to account"
+      }
+    },
+    {
+      "id": "citi_standard_gt",
+      "name": "Citi Standard Account",
+      "availability": "International · Citi Standard online (foreign currency)",
+      "corridors": [
+        "US-GT"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "local",
+      "source": "https://www.citi.com/online-services/wire-transfers · https://www.bestexchangerates.com/rates/citibank-usd-to-gtq-foreign-transfers",
+      "fxConversionPoint": "Citi Standard Account — online foreign-currency wire: $0 transfer fee; exchange rate includes conversion commission. BestExchangeRates has no live Citibank USD→GTQ quote; estimated ~2–4% bank FX band. USD wire alternative: $40 Standard. USD online alternative: $40 Standard.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0,
+          "description": "Citi Standard online international wire in foreign currency — waived ($0). USD online alternative: $40 (screenshot citi.com/online-services/wire-transfers)"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 10,
+          "value": 5
+        },
+        "fxSpreadPercent": {
+          "min": 2.0,
+          "max": 4.0,
+          "value": 3.0,
+          "description": "BestExchangeRates has no live Citibank USD→GTQ quote; estimated ~2–4% bank FX band. USD wire alternative: $40 Standard"
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 20.0,
+        "max": 50.0,
+        "value": 35.0
+      },
+      "maxLimitUSD": {
+        "min": 50000,
+        "max": 50000,
+        "note": "Citi Standard online: up to $50,000 per account per business day (USD domestic/international); foreign-currency up to $50,000 USD equivalent per transaction. Incoming wire $15 (into Citi US)."
+      },
+      "receiveNote": "Available via Citi Online / Citi Mobile to non-Citi beneficiary accounts internationally (SWIFT). Foreign-currency delivery depends on currencies Citi offers for the destination at send time; otherwise send USD ($40 Standard).",
+      "providerFlow": {
+        "onRamp": "Citi Standard checking/savings",
+        "network": "SWIFT / Citi online wire",
+        "offRamp": "Recipient bank (GTQ)",
+        "settlement": "Credit to account"
+      }
+    },
+    {
+      "id": "citi_standard_do",
+      "name": "Citi Standard Account",
+      "availability": "International · Citi Standard online (USD)",
+      "corridors": [
+        "US-DO"
+      ],
+      "replaces": "bank_wire_international",
+      "receiveCurrency": "USD",
+      "source": "https://www.citi.com/online-services/wire-transfers",
+      "fxConversionPoint": "Citi Standard Account — online USD wire: $40. DR often receives USD; modest FX only if converted to DOP locally. Foreign-currency DOP online is $0 fee but Citibank DOP quote not listed on BestExchangeRates.",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 40,
+          "max": 40,
+          "value": 40,
+          "description": "Citi Standard online international wire in USD — $40 (screenshot citi.com/online-services/wire-transfers). Foreign-currency online is waived"
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 0.0,
+          "max": 2.0,
+          "value": 0.5,
+          "description": "DR often receives USD; modest FX only if converted to DOP locally. Foreign-currency DOP online is $0 fee but Citibank DOP quote not listed on BestExchangeRates"
+        }
+      },
+      "speed": "1–3 days",
+      "totalCostOn1000USD": {
+        "min": 40.0,
+        "max": 60.0,
+        "value": 45.0
+      },
+      "maxLimitUSD": {
+        "min": 50000,
+        "max": 50000,
+        "note": "Citi Standard online: up to $50,000 per account per business day (USD domestic/international); foreign-currency up to $50,000 USD equivalent per transaction. Incoming wire $15 (into Citi US)."
+      },
+      "receiveNote": "Available via Citi Online / Citi Mobile to non-Citi beneficiary accounts internationally (SWIFT). Foreign-currency delivery depends on currencies Citi offers for the destination at send time; otherwise send USD ($40 Standard).",
+      "providerFlow": {
+        "onRamp": "Citi Standard checking/savings",
+        "network": "SWIFT / Citi online wire",
+        "offRamp": "Recipient bank (USD)",
+        "settlement": "Credit to account"
+      }
+    },
+    {
+      "id": "ach_us_domestic",
+      "name": "ACH (US Domestic)",
+      "availability": "US only",
+      "fxConversionPoint": "N/A (domestic)",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 3,
+          "value": 2
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        }
+      },
+      "speed": "1–4 days",
+      "totalCostOn1000USD": {
+        "min": 0,
+        "max": 3,
+        "value": 2
+      },
+      "maxLimitUSD": {
+        "min": 1000,
+        "max": 25000,
+        "note": "Traditional banks"
+      }
+    },
+    {
+      "id": "zelle_us",
+      "name": "Zelle (US only)",
+      "availability": "US only",
+      "fxConversionPoint": "N/A (domestic)",
+      "fees": {
+        "sendFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "receiveFeeUSD": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "fxSpreadPercent": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        }
+      },
+      "speed": "Instant",
+      "totalCostOn1000USD": {
+        "min": 0,
+        "max": 0,
+        "value": 0
+      },
+      "maxLimitUSD": {
+        "min": 500,
+        "max": 3500,
+        "note": "May vary by bank"
+      }
+    }
+  ]
+}

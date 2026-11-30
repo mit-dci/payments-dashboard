@@ -1,0 +1,99 @@
+name: Scrape remittance quotes
+
+# Refreshes public/data/quotes/remittance-current/{wise,western_union}.json
+# (overwritten) and appends to remittance-history.jsonl by hitting each
+# provider's public pricing calculator. Runs weekly (Mondays) and on demand,
+# committing straight to main.
+# After a successful commit, dispatches Deploy — GITHUB_TOKEN pushes do not
+# trigger on: push workflows, so Pages would otherwise keep serving stale quotes.
+
+on:
+  schedule:
+    # 08:00 UTC every Monday = 03:00 EST / 00:00 PST Monday morning.
+    - cron: '0 8 * * 1'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # push refreshed JSON
+  actions: write    # dispatch Deploy workflow
+
+# If a run is already in progress when the cron fires, queue the new one
+# rather than running two concurrent scrapes (which would race the commit).
+concurrency:
+  group: scrape-quotes
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run scraper
+        run: npm run scrape:quotes
+
+      - name: Summarise history files
+        continue-on-error: true
+        run: npm run build:data-stats
+
+      - name: Commit refreshed quotes (if changed)
+        id: commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add public/data/quotes/remittance-current/wise.json \
+                  public/data/quotes/remittance-current/western_union.json \
+                  public/data/quotes/remittance-history.jsonl \
+                  public/data/quotes/data-stats.json
+
+          # If nothing actually changed, skip the commit. Avoids noise commits
+          # on days when fees/FX happen to be byte-identical.
+          if git diff --staged --quiet; then
+            echo "No changes — skipping commit."
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git commit -m "chore(quotes): refresh $(date -u +%Y-%m-%d)"
+          # The hourly FX job and the (slow) quote scrape both push to main and
+          # both write data-stats.json. If the other one pushed first, replay
+          # this commit on top (its own data files never overlap), rebuild
+          # data-stats.json from the combined data, and try again.
+          for attempt in 1 2 3 4 5; do
+            if git push; then break; fi
+            if [ "$attempt" = 5 ]; then echo "push still rejected after 5 attempts"; exit 1; fi
+            echo "push rejected; rebasing onto origin/main (attempt $attempt)"
+            git fetch origin main
+            git rebase -X theirs origin/main
+            npm run build:data-stats
+            git add public/data/quotes/data-stats.json
+            git commit --amend --no-edit
+            sleep $((attempt * 5))
+          done
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger Pages deploy
+        if: steps.commit.outputs.committed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'nextjs.yml',
+              ref: 'main',
+            });
+            core.info('Dispatched Deploy Next.js site to Pages');

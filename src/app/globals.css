@@ -1,0 +1,361 @@
+/* Must precede the @tailwind directives — postcss-import only hoists @import
+   when it appears before other rules. */
+@import './theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='dark'] {
+  /* #0d1117, not the old :root value of #0e0e11 — the body carried a Tailwind
+     bg-[#0d1117] class that won over the :root variable, so this is the shade
+     that actually shipped. */
+  --background: #0d1117;
+  --foreground: #e2e8f0;
+  --focus-ring: #10b981;
+  --scrollbar-thumb: #2a2a38;
+  --scrollbar-thumb-hover: #3a3a50;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --background: #f6f6f7;
+  --foreground: #202c3c;
+  --focus-ring: #047857;
+  --scrollbar-thumb: #c4c8d0;
+  --scrollbar-thumb-hover: #a8adb8;
+  color-scheme: light;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  /* Full-height shell for the 3-panel layout */
+  html,
+  body {
+    height: 100%;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Better focus styles */
+  *:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Remove spinner from number inputs */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* ── Light-mode shims for the remaining Tailwind colour utilities ──────────
+   Most of the app styles colour through inline `style` props, which the token
+   layer in theme.css covers. A handful of dark-assumed utility classes survive
+   in Header, SummaryCards, CorridorSuggestionBox and page.tsx — light text and
+   dark blocks that become illegible on a light shell. Override just those.
+
+   Utilities are single-class specificity, so the attribute prefix wins without
+   !important. This block should shrink as those four files move to tokens;
+   classes that already read fine on white (text-slate-500 and darker) are
+   deliberately left alone. */
+[data-theme='light'] {
+  .text-white       { color: var(--text-01); }
+  .text-slate-200   { color: #334155; }
+  .text-slate-300   { color: #475569; }
+  .text-slate-400   { color: #52606d; }
+  .hover\:text-slate-200:hover { color: #1e293b; }
+  .hover\:text-slate-300:hover { color: #334155; }
+  .hover\:text-white:hover     { color: #0f172a; }
+
+  .bg-slate-800     { background-color: #e6e8ec; }
+  .bg-slate-900     { background-color: #dfe2e8; }
+  .hover\:bg-slate-700:hover { background-color: #d7dae1; }
+  .border-slate-700 { border-color: #cbd5e1; }
+  .border-slate-600 { border-color: #b8c2d0; }
+
+  /* Teal accent — the dark-mode 400 shade is too light to read on white. */
+  .text-teal-400    { color: #0d9488; }
+  .focus\:border-teal-700:focus { border-color: #0d9488; }
+
+  /* Amber advisory banners: dark tint → light tint, text darkened to match. */
+  .bg-amber-950\/30 { background-color: rgba(251, 191, 36, 0.14); }
+  .bg-amber-950\/40 { background-color: rgba(251, 191, 36, 0.18); }
+  .border-amber-800\/30 { border-color: rgba(180, 83, 9, 0.28); }
+  .border-amber-600\/50 { border-color: rgba(180, 83, 9, 0.45); }
+  .text-amber-300   { color: #92400e; }
+  .text-amber-400   { color: #a16207; }
+  .text-amber-500   { color: #b45309; }
+  .text-amber-400\/70 { color: rgba(146, 64, 14, 0.85); }
+  .text-amber-400\/80 { color: rgba(146, 64, 14, 0.9); }
+  .hover\:text-amber-300:hover { color: #78350f; }
+  .hover\:border-amber-500:hover { border-color: rgba(180, 83, 9, 0.7); }
+}
+
+@layer components {
+  /* Custom scrollbar — dark terminal style */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 2px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Marching-ants animation for the map flow path */
+  .dash-animate {
+    animation: dashFlow 1.2s linear infinite;
+  }
+
+  /* Fade-in for page transitions */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Phone layout (< 768px) ───────────────────────────────────────────────
+   The desktop dashboard is a fixed-height multi-pane shell; on a phone it
+   reads as a wall of unlabeled controls. Below 768px page.tsx's
+   MobileDashboard takes over instead — exactly one of the two is shown. */
+[data-m='mobile-shell'] {
+  display: none;
+}
+@media (max-width: 767px) {
+  [data-m='root'] {
+    display: none !important;
+  }
+  [data-m='mobile-shell'] {
+    display: block;
+  }
+}
+
+/* Pulsing "live" dot (LiveBadge). The ring takes the dot's own colour. */
+.live-dot {
+  animation: live-pulse 2s ease-out infinite;
+}
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    animation: none;
+  }
+}
+
+/* /data page layout (inside .mm). */
+.mm-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.mm-fresh-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+}
+.mm-steps,
+.mm-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+@media (min-width: 768px) {
+  .mm-stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mm-fresh-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .mm-fresh-meta {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .mm-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mm-two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MobileDashboard tokens. Its own small palette rather than the numbered
+   desktop vars, so contrast is tuned for reading on a phone. */
+.mm {
+  --mm-bg: #0d1117;
+  --mm-card: #161b22;
+  --mm-card-2: #1c232c;
+  --mm-line: #2a323d;
+  --mm-text: #e6edf3;
+  --mm-muted: #9ba7b4;
+  --mm-faint: #6e7a87;
+  --mm-accent: #2dd4bf;
+  --mm-accent-soft: rgba(45, 212, 191, 0.12);
+  --mm-on-accent: #04201c;
+  --mm-good: #3fdc8a;
+  --mm-good-soft: rgba(63, 220, 138, 0.08);
+  --mm-good-line: rgba(63, 220, 138, 0.35);
+  --mm-warn: #f2b84b;
+  --mm-bad: #ff7b72;
+  --mm-scrim: rgba(1, 4, 9, 0.6);
+  --mm-bank: #ff7b72;
+  --mm-wallet: #e3b341;
+  --mm-remit: #58a6ff;
+  --mm-coin: #3fdc8a;
+  --mm-coin-soft: rgba(63, 220, 138, 0.1);
+  --mm-coin-line: rgba(63, 220, 138, 0.4);
+  --mm-bun: rgba(227, 179, 65, 0.13);
+  --mm-bun-line: rgba(227, 179, 65, 0.45);
+  --mm-filling: rgba(88, 166, 255, 0.13);
+  --mm-filling-line: rgba(88, 166, 255, 0.45);
+  font-size: 15px;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-theme='light'] .mm {
+  --mm-bg: #f6f7f9;
+  --mm-card: #ffffff;
+  --mm-card-2: #eef1f4;
+  --mm-line: #dde2e8;
+  --mm-text: #1f2328;
+  --mm-muted: #57606a;
+  --mm-faint: #7d8590;
+  --mm-accent: #0f766e;
+  --mm-accent-soft: rgba(15, 118, 110, 0.1);
+  --mm-on-accent: #ffffff;
+  --mm-good: #1a7f37;
+  --mm-good-soft: rgba(26, 127, 55, 0.07);
+  --mm-good-line: rgba(26, 127, 55, 0.3);
+  --mm-warn: #9a6700;
+  --mm-bad: #cf222e;
+  --mm-scrim: rgba(31, 35, 40, 0.45);
+  --mm-bank: #cf222e;
+  --mm-wallet: #bf8700;
+  --mm-remit: #0969da;
+  --mm-coin: #1a7f37;
+  --mm-coin-soft: rgba(26, 127, 55, 0.07);
+  --mm-coin-line: rgba(26, 127, 55, 0.35);
+  --mm-bun: rgba(191, 135, 0, 0.1);
+  --mm-bun-line: rgba(191, 135, 0, 0.4);
+  --mm-filling: rgba(9, 105, 218, 0.08);
+  --mm-filling-line: rgba(9, 105, 218, 0.35);
+}
+.mm button {
+  cursor: pointer;
+  font-family: inherit;
+}
+.mm-hscroll {
+  scrollbar-width: none;
+}
+/* Full-bleed route map: fade the top and bottom edges into the page. */
+.mm-map {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+.mm-hscroll::-webkit-scrollbar {
+  display: none;
+}
+.mm-switch {
+  appearance: none;
+  flex-shrink: 0;
+  width: 44px;
+  height: 26px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: var(--mm-line);
+  position: relative;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.mm-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #fff;
+  transition: transform 0.15s;
+}
+.mm-switch:checked {
+  background: var(--mm-accent);
+}
+.mm-switch:checked::after {
+  transform: translateX(18px);
+}
+.mm-sheet {
+  animation: mm-sheet-in 0.2s ease-out;
+}
+@keyframes mm-sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mm-sheet {
+    animation: none;
+  }
+}

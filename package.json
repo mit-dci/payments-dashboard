@@ -1,0 +1,38 @@
+{
+  "name": "payments-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "scrape": "tsx scripts/scrape-rates.ts",
+    "scrape:dry": "tsx scripts/scrape-rates.ts --dry-run",
+    "scrape:quotes": "tsx scripts/build-quotes.ts",
+    "fetch:fx-rates": "tsx scripts/fetch-fx-rates.ts",
+    "fetch:network-fees": "tsx scripts/fetch-network-fees.ts",
+    "build:data-stats": "tsx scripts/build-data-stats.ts",
+    "report:blog-data": "tsx scripts/generate-blog-report.ts"
+  },
+  "dependencies": {
+    "country-flag-icons": "^1.6.16",
+    "next": "14.2.35",
+    "react": "^18",
+    "react-dom": "^18",
+    "react-simple-maps": "^3.0.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.35",
+    "playwright": "^1.44.0",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5"
+  }
+}

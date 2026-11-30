@@ -1,0 +1,494 @@
+{
+  "category": "crypto_routes",
+  "baseCurrency": "USD",
+  "methods": [
+    {
+      "id": "ethereum_network_only",
+      "name": "Ethereum (Network Only)",
+      "availability": "Global",
+      "fxConversionPoint": "At off-ramp / recipient exchange",
+      "fees": {
+        "onRampFeeUSD": {
+          "value": 0
+        },
+        "networkFeeUSD": { "min": 0.005, "max": 0.07, "value": 0.01 },
+        "offRampFeeUSD": {
+          "value": 0
+        },
+        "fxLossPercent": {
+          "value": 0
+        }
+      },
+      "speed": "12–24 seconds globally",
+      "speedBreakdown": {
+        "network": "12–24 sec (ETH mainnet)"
+      },
+      "providerFlow": {
+        "network": "ETH Mainnet"
+      },
+      "totalCostOn1000USD": {
+        "min": 0.15,
+        "max": 2,
+        "value": 1
+      }
+    },
+    {
+      "id": "ethereum_ach_buy_sell",
+      "name": "Ethereum (ACH Buy & Sell)",
+      "availability": "US via Coinbase",
+      "fxConversionPoint": "At off-ramp / recipient exchange",
+      "fees": {
+        "onRampFeePercent": {
+          "value": 0.5
+        },
+        "networkFeeUSD": { "min": 0.005, "max": 0.07, "value": 0.01 },
+        "offRampFeePercent": {
+          "value": 0.5
+        },
+        "fxLossPercent": {
+          "value": 0
+        }
+      },
+      "speed": "Instant buy/trade, 3–5 days withdrawal hold",
+      "speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "Varies by exchange"
+      },
+      "providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "ETH on Mainnet",
+        "offRamp": "Bitso",
+        "settlement": "SPEI"
+      },
+      "totalCostOn1000USD": {
+        "min": 10,
+        "max": 20,
+        "value": 15
+      }
+    },
+    {
+      "id": "ethereum_card_route",
+      "name": "Ethereum (Card Route)",
+      "availability": "US via Coinbase",
+      "fxConversionPoint": "At off-ramp / recipient exchange",
+      "fees": {
+        "onRampFeePercent": {
+          "value": 3.99
+        },
+        "networkFeeUSD": { "min": 0.005, "max": 0.07, "value": 0.01 },
+        "offRampFeePercent": {
+          "value": 0.5
+        },
+        "fxLossPercent": {
+          "value": 0
+        }
+      },
+      "speed": "< 1 hour",
+      "speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "12–24 sec (ETH mainnet)",
+        "offRamp": "~10–45 min (SPEI, MX)"
+      },
+      "providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "ETH on Mainnet",
+        "offRamp": "Bitso",
+        "settlement": "SPEI"
+      },
+      "totalCostOn1000USD": {
+        "min": 45,
+        "max": 55,
+        "value": 50
+      }
+    },
+    {
+      "id": "usdc_base_ach",
+      "name": "USDC (Coinbase Base, ACH)",
+      "availability": "US via Coinbase",
+      "source": "Coinbase Simple Trade preview, Jun 2026 (Boston US): 0% Coinbase fee, USDC quoted at $1.0000 via ACH",
+      "fxConversionPoint": "At off-ramp / recipient exchange",
+      "fxRateSource": { "market": "bitso", "instrument": "USDC-MXN" },
+      "fees": {
+        "onRampFeePercent": {
+          "min": 0,
+          "max": 0,
+          "value": 0
+        },
+        "networkFeeUSD": { "min": 0, "max": 0, "value": 0 },
+        "offRampFeePercent": {
+          "value": 0.5
+        },
+        "fxLossPercent": {
+          "value": 0
+        }
+      },
+      "speed": "1–3 days (ACH)",
+      "speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "< 1 min (Base L2)",
+        "offRamp": "~10–45 min (SPEI, MX)"
+      },
+      "providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDC on Base",
+        "offRamp": "Bitso",
+        "settlement": "SPEI"
+      },
+      "totalCostOn1000USD": {
+        "min": 5.01,
+        "max": 5.5,
+        "value": 5.25
+      }
+    },
+    {
+      "id": "bitcoin_ach_buy_sell",
+      "name": "Bitcoin (ACH Buy & Sell)",
+      "availability": "US via Coinbase",
+      "fxConversionPoint": "At off-ramp / recipient exchange",
+      "fees": {
+        "onRampFeePercent": {
+          "value": 0.5
+        },
+        "networkFeeUSD": { "min": 0.3, "max": 15, "value": 0.6 },
+        "offRampFeePercent": {
+          "value": 0.5
+        },
+        "fxLossPercent": {
+          "value": 0
+        }
+      },
+      "speed": "Instant buy, 3–5 days withdrawal hold",
+      "speedBreakdown": {
+        "onRamp": "Instant buy, 3–5 day ACH hold",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "Varies by exchange"
+      },
+      "providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "BTC on Mainnet",
+        "offRamp": "Bitso",
+        "settlement": "SPEI"
+      },
+      "totalCostOn1000USD": {
+        "min": 7,
+        "max": 22,
+        "value": 12
+      }
+    },
+    {
+      "id": "bitcoin_card_route",
+      "name": "Bitcoin (Card Route)",
+      "availability": "US via Coinbase",
+      "fxConversionPoint": "At off-ramp / recipient exchange",
+      "fees": {
+        "onRampFeePercent": {
+          "value": 3.99
+        },
+        "networkFeeUSD": { "min": 0.3, "max": 15, "value": 0.6 },
+        "offRampFeePercent": {
+          "value": 0.5
+        },
+        "fxLossPercent": {
+          "value": 0
+        }
+      },
+      "speed": "Same Day",
+      "speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~30–60 min (3 confirmations)",
+        "offRamp": "~10–45 min (SPEI, MX)"
+      },
+      "providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "BTC on Mainnet",
+        "offRamp": "Bitso",
+        "settlement": "SPEI"
+      },
+      "totalCostOn1000USD": {
+        "min": 45,
+        "max": 60,
+        "value": 52
+      }
+    },
+    {
+      "id": "usdc_network_only",
+      "name": "USDC (Base, Network Only)",
+      "availability": "Global",
+      "corridors": ["US-GT"],
+      "fxConversionPoint": "None — recipient holds USDC",
+      "fees": {
+        "onRampFeeUSD": { "value": 0 },
+        "networkFeeUSD": { "min": 0, "max": 0, "value": 0 },
+        "offRampFeeUSD": { "value": 0 },
+        "fxLossPercent": { "value": 0 }
+      },
+      "speed": "< 1 minute",
+      "speedBreakdown": { "network": "< 1 min (Base L2)" },
+      "providerFlow": { "network": "USDC on Base" },
+      "totalCostOn1000USD": { "min": 0.01, "max": 0.05, "value": 0.02 }
+    },
+    {
+      "id": "bitcoin_network_only",
+      "name": "Bitcoin (Network Only)",
+      "availability": "Global",
+      "corridors": ["US-GT"],
+      "fxConversionPoint": "None — recipient holds BTC",
+      "fees": {
+        "onRampFeeUSD": { "value": 0 },
+        "networkFeeUSD": { "min": 0.3, "max": 15, "value": 0.6 },
+        "offRampFeeUSD": { "value": 0 },
+        "fxLossPercent": { "value": 0 }
+      },
+      "speed": "~30–60 minutes",
+      "speedBreakdown": { "network": "~30–60 min (3 confirmations)" },
+      "providerFlow": { "network": "BTC on Mainnet" },
+      "totalCostOn1000USD": { "min": 0.5, "max": 15, "value": 2 }
+    },
+    {
+      "id": "usdc_base_card",
+      "name": "USDC (Coinbase Base, Card)",
+      "availability": "US via Coinbase",
+      "source": "Coinbase Simple Trade preview, Jun 2026 (Boston US): 2.44% Coinbase fee, USDC quoted at $1.0000 via debit card (verified $100–$1000)",
+      "fxConversionPoint": "At off-ramp / recipient exchange",
+      "fxRateSource": { "market": "bitso", "instrument": "USDC-MXN" },
+      "fees": {
+        "onRampFeePercent": {
+          "min": 2.44,
+          "max": 2.44,
+          "value": 2.44
+        },
+        "networkFeeUSD": { "min": 0, "max": 0, "value": 0 },
+        "offRampFeePercent": {
+          "value": 0.5
+        },
+        "fxLossPercent": {
+          "value": 0
+        }
+      },
+      "speed": "< 1 hour",
+      "speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "< 1 min (Base L2)",
+        "offRamp": "~10–45 min (SPEI, MX)"
+      },
+      "providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDC on Base",
+        "offRamp": "Bitso",
+        "settlement": "SPEI"
+      },
+      "totalCostOn1000USD": {
+        "min": 29.41,
+        "max": 29.9,
+        "value": 29.65
+      }
+    },
+    {
+      "id": "usdt_eth_ach",
+      "name": "USDT (Ethereum, ACH)",
+      "availability": "US via Coinbase",
+      "source": "Coinbase Simple Trade preview, Jun 2026 (Boston US): 1.84% Coinbase fee + 1.00% spread on $200 USDT buy via ACH",
+      "fxConversionPoint": "At off-ramp / recipient exchange",
+      "fxRateSource": { "market": "bitso", "instrument": "USDT-MXN" },
+      "networkFeeSource": { "chain": "ethereum" },
+      "fees": {
+        "onRampFeePercent": { "min": 1.84, "max": 1.84, "value": 1.84 },
+        "onRampSpreadPercent": { "min": 1.0, "max": 1.0, "value": 1.0 },
+        "networkFeeUSD": { "min": 0.02, "max": 0.46, "value": 0.46 },
+        "sendFeePercent": { "value": 0.01, "maxFeeUSD": 20 },
+        "offRampFeePercent": { "value": 0.5 },
+        "fxLossPercent": { "value": 0 }
+      },
+      "speed": "1–3 days (ACH)",
+      "speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~29 min (Coinbase send on Ethereum)",
+        "offRamp": "~10–45 min (SPEI, MX)"
+      },
+      "providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDT on Ethereum",
+        "offRamp": "Bitso",
+        "settlement": "SPEI"
+      },
+      "totalCostOn1000USD": {
+        "min": 33.55,
+        "max": 35.4,
+        "value": 34.4
+      }
+    },
+    {
+      "id": "usdt_eth_card",
+      "name": "USDT (Ethereum, Card)",
+      "availability": "US via Coinbase",
+      "source": "Coinbase Simple Trade preview, Jun 2026 (Boston US): 4.19% Coinbase fee + 1.00% spread on $200 USDT buy via debit card",
+      "fxConversionPoint": "At off-ramp / recipient exchange",
+      "fxRateSource": { "market": "bitso", "instrument": "USDT-MXN" },
+      "networkFeeSource": { "chain": "ethereum" },
+      "fees": {
+        "onRampFeePercent": { "min": 4.19, "max": 4.19, "value": 4.19 },
+        "onRampSpreadPercent": { "min": 1.0, "max": 1.0, "value": 1.0 },
+        "networkFeeUSD": { "min": 0.02, "max": 0.46, "value": 0.46 },
+        "sendFeePercent": { "value": 0.01, "maxFeeUSD": 20 },
+        "offRampFeePercent": { "value": 0.5 },
+        "fxLossPercent": { "value": 0 }
+      },
+      "speed": "< 1 hour",
+      "speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~29 min (Coinbase send on Ethereum)",
+        "offRamp": "~10–45 min (SPEI, MX)"
+      },
+      "providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDT on Ethereum",
+        "offRamp": "Bitso",
+        "settlement": "SPEI"
+      },
+      "totalCostOn1000USD": {
+        "min": 57.05,
+        "max": 58.9,
+        "value": 57.9
+      }
+    },
+    {
+      "id": "usdc_quidax_ach",
+      "name": "USDC (Quidax via USDT, ACH)",
+      "availability": "US via Coinbase",
+      "corridors": ["US-NG"],
+      "source": "Coinbase Simple Trade preview, Jun 2026 (Boston US): 0% Coinbase fee via ACH. Quidax fees page (updated 2026-10-02): 0.1% taker on every pair, receiving crypto free, NGN withdrawal ₦200 + ₦50 stamp duty on ₦10,000+. Quidax lists no USDC/NGN market, so USDC sells via USDC/USDT then USDT/NGN. https://support.quidax.io/hc/en-us/articles/360016166012-What-fees-does-Quidax-charge",
+      "fxConversionPoint": "At Quidax (USDC→USDT→NGN)",
+      "fxRateSource": { "market": "quidax", "instrument": "USDC-NGN" },
+      "fees": {
+        "onRampFeePercent": { "min": 0, "max": 0, "value": 0 },
+        "networkFeeUSD": { "min": 0, "max": 0, "value": 0 },
+        "offRampFeePercent": { "min": 0.17, "max": 0.2, "value": 0.2, "description": "Off-Ramp Trades: USDC→USDT + USDT→NGN (0.1% taker each)" },
+        "offRampFeeUSD": { "min": 0.15, "max": 0.19, "value": 0.19, "description": "NGN Bank Withdrawal (₦200 + ₦50 stamp duty)" },
+        "fxLossPercent": { "value": 0 }
+      },
+      "speed": "1–3 days (ACH)",
+      "speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "< 1 min (Solana)",
+        "offRamp": "30 min – 1 hour (Quidax bank transfer)"
+      },
+      "providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDC on Solana",
+        "offRamp": "Quidax (USDC→USDT→NGN)",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "totalCostOn1000USD": {
+        "min": 1.85,
+        "max": 2.19,
+        "value": 2.19
+      }
+    },
+    {
+      "id": "usdc_quidax_card",
+      "name": "USDC (Quidax via USDT, Card)",
+      "availability": "US via Coinbase",
+      "corridors": ["US-NG"],
+      "source": "Coinbase Simple Trade preview, Jun 2026 (Boston US): 2.44% Coinbase fee via debit card. Quidax fees page (updated 2026-10-02): 0.1% taker on every pair, receiving crypto free, NGN withdrawal ₦200 + ₦50 stamp duty on ₦10,000+. Quidax lists no USDC/NGN market, so USDC sells via USDC/USDT then USDT/NGN. https://support.quidax.io/hc/en-us/articles/360016166012-What-fees-does-Quidax-charge",
+      "fxConversionPoint": "At Quidax (USDC→USDT→NGN)",
+      "fxRateSource": { "market": "quidax", "instrument": "USDC-NGN" },
+      "fees": {
+        "onRampFeePercent": { "min": 2.44, "max": 2.44, "value": 2.44 },
+        "networkFeeUSD": { "min": 0, "max": 0, "value": 0 },
+        "offRampFeePercent": { "min": 0.17, "max": 0.2, "value": 0.2, "description": "Off-Ramp Trades: USDC→USDT + USDT→NGN (0.1% taker each)" },
+        "offRampFeeUSD": { "min": 0.15, "max": 0.19, "value": 0.19, "description": "NGN Bank Withdrawal (₦200 + ₦50 stamp duty)" },
+        "fxLossPercent": { "value": 0 }
+      },
+      "speed": "~1 hour",
+      "speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "< 1 min (Solana)",
+        "offRamp": "30 min – 1 hour (Quidax bank transfer)"
+      },
+      "providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDC on Solana",
+        "offRamp": "Quidax (USDC→USDT→NGN)",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "totalCostOn1000USD": {
+        "min": 26.25,
+        "max": 26.59,
+        "value": 26.59
+      }
+    },
+    {
+      "id": "usdt_quidax_ach",
+      "name": "USDT (Quidax, Polygon, ACH)",
+      "availability": "US via Coinbase",
+      "corridors": ["US-NG"],
+      "source": "Coinbase Simple Trade preview, Jun 2026 (Boston US): 1.84% Coinbase fee + 1.0% spread on a USDT buy via ACH; Coinbase send on Polygon ~$0.02, ~10 s (send flow, 2026-10-05). Quidax fees page (updated 2026-10-02): 0.1% taker (0.07% maker on USDT/NGN), receiving crypto free, NGN withdrawal ₦200 + ₦50 stamp duty on ₦10,000+, 30 min – 1 hour. Quidax pays a lower USDT/NGN bid than Luno (~0.4% on 2026-10-06) but is ~10x faster end to end. https://support.quidax.io/hc/en-us/articles/360016166012-What-fees-does-Quidax-charge",
+      "fxConversionPoint": "At Quidax (USDT/NGN)",
+      "fxRateSource": { "market": "quidax", "instrument": "USDT-NGN" },
+      "networkFeeSource": { "chain": "polygon" },
+      "fees": {
+        "onRampFeePercent": { "min": 1.84, "max": 1.84, "value": 1.84 },
+        "onRampSpreadPercent": { "min": 1.0, "max": 1.0, "value": 1.0 },
+        "networkFeeUSD": { "min": 0.02, "max": 0.02, "value": 0.02 },
+        "sendFeePercent": { "value": 0.01, "maxFeeUSD": 20 },
+        "offRampFeePercent": { "min": 0.07, "max": 0.1, "value": 0.1, "description": "Off-Ramp Trade Fee (USDT/NGN, 0.1% taker)" },
+        "offRampFeeUSD": { "min": 0.15, "max": 0.19, "value": 0.19, "description": "NGN Bank Withdrawal (₦200 + ₦50 stamp duty)" },
+        "fxLossPercent": { "value": 0 }
+      },
+      "speed": "1–3 days (ACH)",
+      "speedBreakdown": {
+        "onRamp": "1–3 days (ACH)",
+        "network": "~10 sec (Polygon)",
+        "offRamp": "30 min – 1 hour (Quidax bank transfer)"
+      },
+      "providerFlow": {
+        "onRamp": "Coinbase ACH",
+        "network": "USDT on Polygon",
+        "offRamp": "Quidax",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "totalCostOn1000USD": {
+        "min": 29.37,
+        "max": 29.71,
+        "value": 29.71
+      }
+    },
+    {
+      "id": "usdt_quidax_card",
+      "name": "USDT (Quidax, Polygon, Card)",
+      "availability": "US via Coinbase",
+      "corridors": ["US-NG"],
+      "source": "Coinbase Simple Trade preview, Jun 2026 (Boston US): 4.19% Coinbase fee + 1.0% spread on a USDT buy via debit card; Coinbase send on Polygon ~$0.02, ~10 s (send flow, 2026-10-05). Quidax fees page (updated 2026-10-02): 0.1% taker (0.07% maker on USDT/NGN), receiving crypto free, NGN withdrawal ₦200 + ₦50 stamp duty on ₦10,000+, 30 min – 1 hour. Quidax pays a lower USDT/NGN bid than Luno (~0.4% on 2026-10-06) but is ~10x faster end to end. https://support.quidax.io/hc/en-us/articles/360016166012-What-fees-does-Quidax-charge",
+      "fxConversionPoint": "At Quidax (USDT/NGN)",
+      "fxRateSource": { "market": "quidax", "instrument": "USDT-NGN" },
+      "networkFeeSource": { "chain": "polygon" },
+      "fees": {
+        "onRampFeePercent": { "min": 4.19, "max": 4.19, "value": 4.19 },
+        "onRampSpreadPercent": { "min": 1.0, "max": 1.0, "value": 1.0 },
+        "networkFeeUSD": { "min": 0.02, "max": 0.02, "value": 0.02 },
+        "sendFeePercent": { "value": 0.01, "maxFeeUSD": 20 },
+        "offRampFeePercent": { "min": 0.07, "max": 0.1, "value": 0.1, "description": "Off-Ramp Trade Fee (USDT/NGN, 0.1% taker)" },
+        "offRampFeeUSD": { "min": 0.15, "max": 0.19, "value": 0.19, "description": "NGN Bank Withdrawal (₦200 + ₦50 stamp duty)" },
+        "fxLossPercent": { "value": 0 }
+      },
+      "speed": "~1 hour",
+      "speedBreakdown": {
+        "onRamp": "Instant (card)",
+        "network": "~10 sec (Polygon)",
+        "offRamp": "30 min – 1 hour (Quidax bank transfer)"
+      },
+      "providerFlow": {
+        "onRamp": "Coinbase Card",
+        "network": "USDT on Polygon",
+        "offRamp": "Quidax",
+        "settlement": "Bank Transfer (NGN)"
+      },
+      "totalCostOn1000USD": {
+        "min": 52.87,
+        "max": 53.21,
+        "value": 53.21
+      }
+    }
+  ]
+}

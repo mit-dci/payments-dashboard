@@ -1,0 +1,116 @@
+name: Fetch FX rates
+
+# Refreshes public/data/quotes/fx-current.json (overwritten) and appends to
+# fx-history.jsonl via destination-exchange public sell-side order books
+# (stablecoin/local) and exchangerate.fun (interbank). Runs hourly and on
+# demand, committing straight to main.
+#
+# The same run also refreshes network-fees-current.json / -history.jsonl: live
+# on-chain gas for one stablecoin transfer on each chain a corridor can route
+# over, from public RPCs. Eligible chains come from public/data/chain-support.json.
+# After a successful commit, dispatches Deploy — GITHUB_TOKEN pushes do not
+# trigger on: push workflows, so Pages would otherwise keep serving stale data.
+
+on:
+  schedule:
+    # Hourly, on the hour.
+    - cron: '0 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # push refreshed JSON
+  actions: write    # dispatch Deploy workflow
+
+# If a run is already in progress when the cron fires, queue the new one
+# rather than running two concurrent fetches (which would race the commit).
+concurrency:
+  group: fetch-fx-rates
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run FX rate fetch
+        run: npm run fetch:fx-rates
+
+      # On-chain gas for one stablecoin transfer, per chain, plus the cheapest
+      # chain each corridor can actually route over. Gas only — exchange
+      # withdrawal fees stay hand-maintained in corridor-overrides.json.
+      # Non-fatal: a flaky public RPC should not block the FX commit.
+      - name: Run network fee fetch
+        continue-on-error: true
+        env:
+          NEXT_PUBLIC_COINGECKO_DEMO_API_KEY: ${{ secrets.NEXT_PUBLIC_COINGECKO_DEMO_API_KEY || secrets.COINGECKO_DEMO_API_KEY }}
+        run: npm run fetch:network-fees
+
+      # Row/run counts of the history files for the site's /data page —
+      # the JSONL itself is too big to ship to the browser.
+      - name: Summarise history files
+        continue-on-error: true
+        run: npm run build:data-stats
+
+      - name: Commit refreshed FX rates (if changed)
+        id: commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add public/data/quotes/fx-current.json public/data/quotes/fx-history.jsonl \
+                  public/data/quotes/network-fees-current.json \
+                  public/data/quotes/network-fees-history.jsonl \
+                  public/data/quotes/data-stats.json
+
+          # Sell-side bids move throughout the day, so fx-current.json almost always
+          # changes; fx-history.jsonl always grows. Still guard against the
+          # no-op case (e.g. all exchanges flaked and the previous snapshot held).
+          if git diff --staged --quiet; then
+            echo "No changes — skipping commit."
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git commit -m "chore(fx): refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          # The hourly FX job and the (slow) quote scrape both push to main and
+          # both write data-stats.json. If the other one pushed first, replay
+          # this commit on top (its own data files never overlap), rebuild
+          # data-stats.json from the combined data, and try again.
+          for attempt in 1 2 3 4 5; do
+            if git push; then break; fi
+            if [ "$attempt" = 5 ]; then echo "push still rejected after 5 attempts"; exit 1; fi
+            echo "push rejected; rebasing onto origin/main (attempt $attempt)"
+            git fetch origin main
+            git rebase -X theirs origin/main
+            npm run build:data-stats
+            git add public/data/quotes/data-stats.json
+            git commit --amend --no-edit
+            sleep $((attempt * 5))
+          done
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger Pages deploy
+        if: steps.commit.outputs.committed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'nextjs.yml',
+              ref: 'main',
+            });
+            core.info('Dispatched Deploy Next.js site to Pages');

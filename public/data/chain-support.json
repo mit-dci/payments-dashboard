@@ -1,0 +1,164 @@
+{
+  "_comment": "Which blockchains each leg of a stablecoin route actually supports. A route is only viable on a chain that BOTH the on-ramp (Coinbase, sending) and the corridor's off-ramp exchange (receiving a deposit) support for that asset. Network (gas) fees are priced hourly per chain by scripts/fetch-network-fees.ts; this file decides WHICH chains are eligible to be priced. Availability changes rarely, so it is checked in and hand-verified rather than scraped. Update `verifiedAt` whenever you re-check a row.",
+  "verifiedAt": "2026-10-05",
+
+  "onRamp": {
+    "coinbase": {
+      "label": "Coinbase",
+      "role": "Sender withdraws the stablecoin from Coinbase to the recipient's exchange.",
+      "source": "Coinbase retail send flow (coinbase.com → Send crypto → Select network), checked 2026-10-05 by the maintainer; cross-checked against https://api.exchange.coinbase.com/currencies/{USDC,USDT} (`supported_networks[]`, all `online`)",
+      "sourceType": "app-observation",
+      "confidence": "high",
+      "verifiedAt": "2026-10-05",
+      "note": "The retail app is what a remitter actually uses, and it differs from the Exchange API: the app lists USDC on Arc, Stellar and Polkadot (absent from the API) and offers USDT only on Ethereum, Polygon and Tempo (the API also lists Arbitrum). Non-EVM networks (Solana, Stellar, Polkadot, Algorand) grey out until a matching address format is entered — they are not unavailable. Coinbase does NOT support USDT on Tron — that single gap forces several corridors onto Ethereum even though the destination exchange accepts cheap TRC-20.",
+      "assets": {
+        "USDC": [
+          "ethereum", "base", "monad", "hyperevm", "arbitrum", "avalanche",
+          "optimism", "polygon", "arc", "aptos", "sui", "unichain", "tempo",
+          "stellar", "polkadot", "algorand", "solana"
+        ],
+        "USDT": ["ethereum", "polygon", "tempo"]
+      },
+      "sendFees": {
+        "_comment": "What Coinbase actually bills the sender (send-review screen, 'incl. $X network fee'), versus the protocol gas scripts/fetch-network-fees.ts measures. `model` is what the page applies to the hourly gas snapshot; chains without a model fall back to raw protocol gas. One observation per chain so far — recalibrate when re-checked.",
+        "observedAt": "2026-10-05",
+        "model": {
+          "ethereum": {
+            "type": "gasMarkup",
+            "markup": 1.33,
+            "basis": "USDT $9 send on Ethereum quoted ~$0.46 at 2026-10-05 ~16:20 UTC, when protocol gas for a 65k-gas ERC-20 transfer was $0.346 (1.98 gwei × ETH $2,684) → 1.33×. Send time ~29 minutes."
+          },
+          "polygon": {
+            "type": "flat",
+            "feeUSD": 0.02,
+            "basis": "USDT $9 send on Polygon quoted ~$0.02 at 2026-10-05 ~16:20 UTC, ~10× the $0.0019 protocol gas — reads as a Coinbase minimum, not a gas pass-through. Send time ~10 seconds."
+          }
+        },
+        "observations": [
+          { "asset": "USDC", "chain": "ethereum", "feeUSD": 0.333, "observedAt": "2026-10-05", "screen": "network picker (Est. fee)" },
+          { "asset": "USDC", "chain": "solana", "feeUSD": 0, "sendTime": "~17 seconds", "observedAt": "2026-10-05", "screen": "send review ($100)" },
+          { "asset": "USDC", "chain": "base|monad|hyperevm|arbitrum|avalanche|optimism|polygon|arc|aptos|sui|unichain|tempo|stellar|polkadot|algorand", "feeUSD": 0, "observedAt": "2026-10-05", "screen": "network picker (Est. fee: Free)" },
+          { "asset": "USDT", "chain": "ethereum", "feeUSD": 0.46, "sendTime": "~29 minutes", "observedAt": "2026-10-05", "screen": "send review ($9)" },
+          { "asset": "USDT", "chain": "polygon", "feeUSD": 0.02, "sendTime": "~10 seconds", "observedAt": "2026-10-05", "screen": "send review ($9)" }
+        ]
+      }
+    }
+  },
+
+  "offRamp": {
+    "bitso": {
+      "label": "Bitso",
+      "corridors": ["US-MX", "US-AR"],
+      "source": "https://support.bitso.com/hc/en-us/articles/4419901801748-What-are-the-networks-with-which-Bitso-operates",
+      "sourceType": "help-centre",
+      "confidence": "high",
+      "verifiedAt": "2026-08-14",
+      "sourceLastModified": "2026-08-10",
+      "note": "The per-network list (modified 2026-08-10) supersedes the older per-asset USDC article (modified 2025-10-14), which still says 'Ethereum and Solana only' and predates Base support. Bitso lists USDC under Base Network, Ethereum (ERC-20) and Solana; USDT under Ethereum (ERC-20), Polygon (PoS) and Tron (TRC-20).",
+      "assets": {
+        "USDC": ["ethereum", "solana", "base"],
+        "USDT": ["ethereum", "polygon", "tron"]
+      }
+    },
+
+    "mercadobitcoin": {
+      "label": "Mercado Bitcoin",
+      "corridors": ["US-BR"],
+      "source": "https://api.mercadobitcoin.net/api/v4/{coin}/networks (public, machine-readable)",
+      "sourceType": "public-api",
+      "confidence": "high",
+      "verifiedAt": "2026-10-01",
+      "note": "Replaced Bitso for US-BR (Bitso is closing retail in Brazil and named Mercado Bitcoin as successor). USDC on Ethereum, Polygon, Solana, Stellar and Sui — no Base or Arbitrum; USDT on Tron, Ethereum, Polygon and Solana. Foxbit was considered (cheaper, more liquid) but had not yet filed for BCB authorization.",
+      "assets": {
+        "USDC": ["ethereum", "polygon", "solana", "stellar", "sui"],
+        "USDT": ["ethereum", "polygon", "solana", "tron"]
+      }
+    },
+
+    "coinspro": {
+      "label": "Coins.ph",
+      "corridors": ["US-PH"],
+      "source": "https://support.coins.ph/hc/en-us/articles/6133146885529-What-are-the-supported-networks-per-token-in-Coins-ph",
+      "sourceType": "help-centre",
+      "confidence": "high",
+      "verifiedAt": "2026-08-14",
+      "note": "Coins.ph added Tempo (Stripe/Paradigm stablecoin L1) for both USDT and USDC on 2026-08-09 via canonical USDT0 / USDC.e. Tempo uses native gas abstraction — the transfer pays its own fee in the stablecoin being sent — so it is priced separately, not from an EVM gas oracle. See tempo entry in scripts/lib/gas-chains.ts.",
+      "assets": {
+        "USDC": ["ethereum", "polygon", "arbitrum", "solana", "base", "stellar", "ronin", "tempo"],
+        "USDT": ["ethereum", "polygon", "tron", "arbitrum", "solana", "bsc", "ton", "tempo"]
+      }
+    },
+
+    "indodax": {
+      "label": "Indodax",
+      "corridors": ["US-ID"],
+      "source": "https://help.indodax.com/hc/en-us/articles/40272321555353-Is-the-network-used-to-deposit-coins-on-Indodax-the-same (USDT) + https://blog.indodax.com/informasi-penambahan-jaringan-untuk-ten-dan-usdc/ and https://blog.indodax.com/penambahan-jaringan-solana-untuk-koin-usdc/ (USDC)",
+      "sourceType": "help-centre",
+      "confidence": "high",
+      "verifiedAt": "2026-10-01",
+      "note": "USDC on TRC-20 was disabled 2024-05-10, Base was added for USDC 2024-05-22, and the 2024-10-08 Solana notice lists USDC on ERC20, BEP20, Polygon and Base, with Solana added the next day. No later notice removes Base, so the 'USDC on Base' route into Indodax is deliverable. The 2026-08-14 check read only the TRC-20 shutdown notice and wrongly concluded otherwise. Indodax is rotating deposit addresses on EVM chains incl. Base from 2026-09-30 (old ones auto-processed until 2026-12-01).",
+      "assets": {
+        "USDC": ["ethereum", "bsc", "polygon", "base", "solana"],
+        "USDT": ["ethereum", "tron", "bsc", "polygon"]
+      }
+    },
+
+    "luno": {
+      "label": "Luno",
+      "corridors": ["US-NG"],
+      "source": "https://guide.luno.com/hc/en-gb/articles/24503097546141-Which-transfer-network-should-I-choose-when-sending-or-receiving-USDT",
+      "sourceType": "help-centre",
+      "confidence": "high",
+      "verifiedAt": "2026-10-01",
+      "note": "USDT confirmed on Ethereum (ERC-20) and Tron (TRC-20), with Tron explicitly gated to customers verified in Nigeria and South Africa. USDC is ERC-20 only, per guide.luno.com article 24966416910109 (edited 2026-10-01), read through the help-centre API (/api/v2/help_center/en-gb/articles/{id}.json) because the rendered page comes back empty.",
+      "routeAssets": ["USDT"],
+      "assets": {
+        "USDC": ["ethereum"],
+        "USDT": ["ethereum", "tron"]
+      }
+    },
+
+    "quidax": {
+      "label": "Quidax",
+      "corridors": ["US-NG"],
+      "routeAssets": ["USDC"],
+      "source": "https://support.quidax.io/hc/en-us/articles/360016166012-What-fees-does-Quidax-charge (per-coin 'Network Supported' table; updated 2026-10-02, read through the help-centre API /api/v2/help_center/en-us/articles/360016166012.json)",
+      "sourceType": "help-centre",
+      "confidence": "medium",
+      "verifiedAt": "2026-10-05",
+      "note": "US-NG's USDC off-ramp (Luno's USDC/NGN book has no buyers), and a second USDT route over Polygon in the app. routeAssets lists only USDC so the network-fee snapshot keeps Luno as US-NG's USDT route (it stores one off-ramp per corridor + asset). The fees page lists USDC and USDT on BEP20, ERC20, TRC20, Polygon and Solana; no Base, so USDC routes go over Solana. Confidence is medium because an older explorer article (360030084472, updated 2026-08-19) lists USDC on Ethereum only. Quidax has no USDC/NGN market; USDC sells via USDC/USDT then USDT/NGN.",
+      "assets": {
+        "USDC": ["bsc", "ethereum", "tron", "polygon", "solana"],
+        "USDT": ["bsc", "ethereum", "tron", "polygon", "solana"]
+      }
+    },
+
+    "coindcx": {
+      "label": "CoinDCX",
+      "corridors": ["US-IN"],
+      "source": "https://api.coindcx.com/api/v1/currencies (public, machine-readable: `networks[]` per currency)",
+      "sourceType": "public-api",
+      "confidence": "high",
+      "verifiedAt": "2026-10-01",
+      "note": "CoinDCX's public currencies endpoint lists USDC on ERC-20 and BEP-20 only (no Base, Polygon or Solana), so USDC routes into CoinDCX must go over Ethereum. This corridor is the clearest example of the Coinbase Tron gap: CoinDCX accepts cheap TRC-20 USDT, but Coinbase cannot send it, so the route is forced onto Ethereum.",
+      "assets": {
+        "USDC": ["ethereum", "bsc"],
+        "USDT": ["ethereum", "tron", "bsc"]
+      }
+    },
+
+    "btcturk": {
+      "label": "BtcTurk",
+      "corridors": ["US-TR"],
+      "source": "https://kripto.btcturk.com/yardim/komisyonlar (per-network deposit/withdrawal table, read in a browser 2026-10-01; www.btcturk.com stays behind Cloudflare)",
+      "sourceType": "help-centre",
+      "confidence": "high",
+      "verifiedAt": "2026-10-01",
+      "note": "USDC deposits on Ethereum (ERC20), Solana and Avalanche C-Chain — no Base or Polygon — so USDC routes go over Solana. USDT on Ethereum (ERC20), Tron (TRC20) and Avalanche C-Chain; Coinbase can send none of the cheap ones, so USDT is forced onto Ethereum. US-TR now prices off CoinGecko `btcturk` too (was `bitlo`, ~1/265 of BtcTurk's USDT-TRY volume).",
+      "assets": {
+        "USDC": ["ethereum", "solana", "avalanche"],
+        "USDT": ["ethereum", "tron", "avalanche"]
+      }
+    }
+  }
+}
