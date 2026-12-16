@@ -1,155 +1,163 @@
 {
-  "generatedAt": "2026-12-16T20:05:54.880Z",
+  "generatedAt": "2026-12-16T21:06:46.677Z",
   "source": "exchange-orderbooks",
   "interbank": {
-    "generatedAt": "2026-12-16T19:00:00.000Z",
+    "generatedAt": "2026-12-16T21:00:00.000Z",
     "source": "exchangerate.fun",
     "rates": {
-      "MXN": 19.97659,
-      "INR": 92.178646,
-      "PHP": 64.152496,
-      "BRL": 5.7687,
-      "TRY": 51.272095,
-      "GTQ": 7.660951,
-      "DOP": 61.798228,
-      "ARS": 1618.8826,
-      "NGN": 1374.04,
-      "IDR": 18413.052503
+      "MXN": 20.001484,
+      "INR": 92.234038,
+      "PHP": 64.020498,
+      "BRL": 5.7685,
+      "TRY": 51.268909,
+      "GTQ": 7.683508,
+      "DOP": 61.981915,
+      "ARS": 1618.8788,
+      "NGN": 1373.5,
+      "IDR": 18408.141325
     }
   },
   "rates": {
     "coingecko:USDC-MXN": {
-      "mid": 19.992,
+      "mid": 19.993,
       "source": "bitso",
       "exchangeId": "bitso",
-      "timestamp": "2026-12-16T20:05:55.000Z",
+      "timestamp": "2026-12-16T21:06:46.000Z",
       "priceType": "bestBid",
-      "bidDepthBase": 582205.7279717302
+      "bidDepthBase": 584293.6650379602
     },
     "coingecko:USDT-MXN": {
-      "mid": 19.972,
+      "mid": 19.971,
       "source": "bitso",
       "exchangeId": "bitso",
-      "timestamp": "2026-12-16T20:05:55.000Z",
+      "timestamp": "2026-12-16T21:06:46.000Z",
       "priceType": "bestBid",
-      "bidDepthBase": 328521.2406920501
+      "bidDepthBase": 118221.34411569998
     },
     "coingecko:USDC-BRL": {
-      "mid": 5.7747,
+      "mid": 5.7685,
       "source": "mercado_bitcoin",
       "exchangeId": "mercado_bitcoin",
-      "timestamp": "2026-12-16T20:05:55.102Z",
+      "timestamp": "2026-12-16T21:06:46.924Z",
       "priceType": "bestBid",
-      "bidDepthBase": 52858.533599999995
+      "bidDepthBase": 43384.7789
     },
     "coingecko:USDT-BRL": {
-      "mid": 5.7721,
+      "mid": 5.7579,
       "source": "mercado_bitcoin",
       "exchangeId": "mercado_bitcoin",
-      "timestamp": "2026-12-16T20:05:55.209Z",
+      "timestamp": "2026-12-16T21:06:47.104Z",
       "priceType": "bestBid",
-      "bidDepthBase": 38368.0282
+      "bidDepthBase": 39096.8895
     },
     "coingecko:USDC-INR": {
-      "mid": 101.06384,
+      "mid": 101.17341,
       "source": "coindcx",
       "exchangeId": "coindcx",
-      "timestamp": "2026-12-16T20:05:53.946Z",
+      "timestamp": "2026-12-16T21:06:47.364Z",
       "priceType": "bestBid",
-      "bidDepthBase": 65964
+      "bidDepthBase": 68130
     },
     "coingecko:USDT-INR": {
-      "mid": 101.25,
+      "mid": 101.47,
       "source": "coindcx",
       "exchangeId": "coindcx",
-      "timestamp": "2026-12-16T20:05:55.505Z",
+      "timestamp": "2026-12-16T21:06:47.166Z",
       "priceType": "bestBid",
-      "bidDepthBase": 303385.67000000004
+      "bidDepthBase": 300550.71
     },
     "coingecko:USDC-PHP": {
-      "mid": 64.1,
+      "mid": 64.12,
       "source": "coinspro",
       "exchangeId": "coinspro",
-      "timestamp": "2026-12-16T20:05:55.802Z",
+      "timestamp": "2026-12-16T21:06:47.897Z",
       "priceType": "bestBid",
-      "bidDepthBase": 721519.08
+      "bidDepthBase": 691106.5699999998
     },
     "coingecko:USDT-PHP": {
-      "mid": 64.03,
+      "mid": 64.04,
       "source": "coinspro",
       "exchangeId": "coinspro",
-      "timestamp": "2026-12-16T20:05:56.012Z",
+      "timestamp": "2026-12-16T21:06:48.589Z",
       "priceType": "bestBid",
-      "bidDepthBase": 1438120.0200000003
+      "bidDepthBase": 1317086.8500000006
     },
     "coingecko:USDC-IDR": {
       "mid": 18484,
       "source": "indodax",
       "exchangeId": "indodax",
-      "timestamp": "2026-12-16T20:05:56.180Z",
+      "timestamp": "2026-12-16T21:06:48.773Z",
       "priceType": "bestBid",
-      "bidDepthBase": 2660472.50895968
+      "bidDepthBase": 2669269.11229897
     },
     "coingecko:USDT-IDR": {
-      "mid": 18474,
+      "mid": 18479,
       "source": "indodax",
       "exchangeId": "indodax",
-      "timestamp": "2026-12-16T20:05:56.538Z",
+      "timestamp": "2026-12-16T21:06:49.846Z",
       "priceType": "bestBid",
-      "bidDepthBase": 2424243.1337202205
+      "bidDepthBase": 2435931.7627753513
     },
     "coingecko:USDC-TRY": {
-      "mid": 51.19,
+      "mid": 51.246,
       "source": "btcturk",
       "exchangeId": "btcturk",
-      "timestamp": "2026-12-16T20:05:57.000Z",
+      "timestamp": "2026-12-16T21:06:51.043Z",
       "priceType": "bestBid",
-      "bidDepthBase": 136181.65999999997
+      "bidDepthBase": 123702.1
+    },
+    "coingecko:USDT-TRY": {
+      "mid": 51.254,
+      "source": "btcturk",
+      "exchangeId": "btcturk",
+      "timestamp": "2026-12-16T21:06:51.373Z",
+      "priceType": "bestBid",
+      "bidDepthBase": 211446.08000000005
     },
     "coingecko:USDC-ARS": {
-      "mid": 1741.18,
+      "mid": 1744.24,
       "source": "bitso",
       "exchangeId": "bitso",
-      "timestamp": "2026-12-16T20:06:07.000Z",
+      "timestamp": "2026-12-16T21:06:51.000Z",
       "priceType": "bestBid",
-      "bidDepthBase": 49027.16316831001
+      "bidDepthBase": 53226.210000000014
     },
     "coingecko:USDT-ARS": {
-      "mid": 1740.02,
+      "mid": 1742.23,
       "source": "bitso",
       "exchangeId": "bitso",
-      "timestamp": "2026-12-16T20:06:07.000Z",
+      "timestamp": "2026-12-16T21:06:51.000Z",
       "priceType": "bestBid",
-      "bidDepthBase": 132423.28868262004
+      "bidDepthBase": 161786.66780837002
     },
     "luno:USDC-NGN": {
       "mid": 1500,
       "source": "luno",
       "exchangeId": "luno",
-      "timestamp": "2026-12-16T20:06:07.321Z",
+      "timestamp": "2026-12-16T21:06:51.858Z",
       "priceType": "bestBid",
       "bidDepthBase": 334.94000000000005
     },
     "luno:USDT-NGN": {
-      "mid": 1507,
+      "mid": 1505,
       "source": "luno",
       "exchangeId": "luno",
-      "timestamp": "2026-12-16T20:06:07.448Z",
+      "timestamp": "2026-12-16T21:06:52.056Z",
       "priceType": "bestBid",
-      "bidDepthBase": 453570.75999999995
+      "bidDepthBase": 438996.38
     },
     "quidax:USDC-NGN": {
-      "mid": 1506.1443109999998,
+      "mid": 1505.2937899999997,
       "source": "quidax",
       "exchangeId": "quidax",
-      "timestamp": "2026-12-16T20:06:07.696Z",
+      "timestamp": "2026-12-16T21:06:52.448Z",
       "priceType": "bestBid"
     },
     "quidax:USDT-NGN": {
-      "mid": 1504.79,
+      "mid": 1503.79,
       "source": "quidax",
       "exchangeId": "quidax",
-      "timestamp": "2026-12-16T20:06:07.696Z",
+      "timestamp": "2026-12-16T21:06:52.448Z",
       "priceType": "bestBid"
     }
   }
