@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T13:06:29.856Z",
+  "generatedAt": "2026-12-25T14:06:17.627Z",
   "basis": "Protocol gas for a single stablecoin transfer. This is NOT what a sender pays: Coinbase bills its own number (observed 2026-10-05 in its send flow: USDC free on every network except Ethereum (~$0.33); USDT ~$0.46 on Ethereum (~1.33x this gas) and ~$0.02 on Polygon). The page applies that model from chain-support.json (onRamp.coinbase.sendFees). Excludes exchange withdrawal fees, set commercially.",
   "chainSupportVerifiedAt": "2026-10-05",
   "chains": {
@@ -18,52 +18,52 @@
     "ethereum": {
       "chainId": "ethereum",
       "label": "Ethereum",
-      "transferFeeUSD": 0.00983262479196075,
-      "nativeUnits": 6156356505000,
+      "transferFeeUSD": 0.0082860999901875,
+      "nativeUnits": 5219590545000,
       "nativeSymbol": "ETH",
-      "nativePriceUSD": 1597.15,
-      "gasPriceGwei": 0.094713177,
+      "nativePriceUSD": 1587.5,
+      "gasPriceGwei": 0.080301393,
       "method": "eth_gasPrice x 65000 gas units"
     },
     "polygon": {
       "chainId": "polygon",
       "label": "Polygon PoS",
-      "transferFeeUSD": 0.00104155265175,
-      "nativeUnits": 18135406250000000,
+      "transferFeeUSD": 0.001023933625,
+      "nativeUnits": 17875000000000000,
       "nativeSymbol": "POL",
-      "nativePriceUSD": 0.057432,
-      "gasPriceGwei": 279.00625,
+      "nativePriceUSD": 0.057283,
+      "gasPriceGwei": 275,
       "method": "eth_gasPrice x 65000 gas units"
-    },
-    "arbitrum": {
-      "chainId": "arbitrum",
-      "label": "Arbitrum One",
-      "transferFeeUSD": 0.0020794898558082003,
-      "nativeUnits": 1302000348000,
-      "nativeSymbol": "ETH",
-      "nativePriceUSD": 1597.15,
-      "gasPriceGwei": 0.020004,
-      "method": "eth_gasPrice x 65000 gas units + 87 L1 gas (NodeInterface.gasEstimateL1Component)",
-      "note": "L2 execution + L1 calldata gas via NodeInterface.gasEstimateL1Component."
     },
     "base": {
       "chainId": "base",
       "label": "Base",
-      "transferFeeUSD": 0.0005568018905694147,
-      "nativeUnits": 348622164837,
+      "transferFeeUSD": 0.0005254497895685375,
+      "nativeUnits": 330991993429,
       "nativeSymbol": "ETH",
-      "nativePriceUSD": 1597.15,
-      "gasPriceGwei": 0.006318112,
+      "nativePriceUSD": 1587.5,
+      "gasPriceGwei": 0.006004791,
       "method": "eth_gasPrice x 55000 gas units + GasPriceOracle.getL1Fee",
       "note": "L2 execution + L1 data fee via GasPriceOracle."
+    },
+    "arbitrum": {
+      "chainId": "arbitrum",
+      "label": "Arbitrum One",
+      "transferFeeUSD": 0.002073898681125,
+      "nativeUnits": 1306392870000,
+      "nativeSymbol": "ETH",
+      "nativePriceUSD": 1587.5,
+      "gasPriceGwei": 0.02001,
+      "method": "eth_gasPrice x 65000 gas units + 287 L1 gas (NodeInterface.gasEstimateL1Component)",
+      "note": "L2 execution + L1 calldata gas via NodeInterface.gasEstimateL1Component."
     },
     "solana": {
       "chainId": "solana",
       "label": "Solana",
-      "transferFeeUSD": 0.00030960000000000004,
+      "transferFeeUSD": 0.0003079,
       "nativeUnits": 5000,
       "nativeSymbol": "SOL",
-      "nativePriceUSD": 61.92,
+      "nativePriceUSD": 61.58,
       "gasPriceGwei": null,
       "method": "5000 lamports base + median prioritisation fee (0 microLamports/CU x 40000 CU)",
       "note": "5,000 lamports base per signature + median recent prioritisation fee."
@@ -71,10 +71,10 @@
     "tron": {
       "chainId": "tron",
       "label": "Tron",
-      "transferFeeUSD": 0.914992,
+      "transferFeeUSD": 0.914784,
       "nativeUnits": 3200000,
       "nativeSymbol": "TRX",
-      "nativePriceUSD": 0.285935,
+      "nativePriceUSD": 0.28587,
       "gasPriceGwei": null,
       "method": "32000 energy x 100 sun/energy (getChainParameters)",
       "note": "Priced for reference only — Coinbase cannot send USDC or USDT on Tron, so no corridor can actually use it from this on-ramp."
@@ -82,45 +82,45 @@
   },
   "stats7d": {
     "solana": {
-      "samples": 167,
+      "samples": 168,
       "p10": 0.00028685,
-      "median": 0.00029625,
-      "p90": 0.00030605000000000004
+      "median": 0.0002963,
+      "p90": 0.00030635000000000005
     },
     "polygon": {
-      "samples": 167,
+      "samples": 168,
       "p10": 0.0009963915,
       "median": 0.0010307934,
       "p90": 0.0010856590875
     },
     "ethereum": {
-      "samples": 167,
+      "samples": 168,
       "p10": 0.005907473930250101,
       "median": 0.0089275424433637,
       "p90": 0.028069660972197
     },
     "tempo": {
-      "samples": 167,
+      "samples": 168,
       "p10": 0.001,
       "median": 0.001,
       "p90": 0.001
     },
     "arbitrum": {
-      "samples": 167,
+      "samples": 168,
       "p10": 0.00194389240386068,
-      "median": 0.0020159021375616,
-      "p90": 0.00206858386648672
+      "median": 0.00201608540291072,
+      "p90": 0.0020690426702
     },
     "tron": {
-      "samples": 167,
+      "samples": 168,
       "p10": 0.8910399999999999,
-      "median": 0.9039168000000001,
-      "p90": 0.9147552
+      "median": 0.9040128,
+      "p90": 0.914784
     },
     "base": {
-      "samples": 167,
+      "samples": 168,
       "p10": 0.0004898785280419367,
-      "median": 0.0005088491777450628,
+      "median": 0.0005089316479337246,
       "p90": 0.0005289775433888448
     }
   },
@@ -128,13 +128,13 @@
     "ETH": {
       "asset": "ETH",
       "chainId": "ethereum",
-      "transferFeeUSD": 0.00317669416355655,
+      "transferFeeUSD": 0.0026770476891375,
       "method": "eth_gasPrice x 21000 gas units (native transfer)"
     },
     "BTC": {
       "asset": "BTC",
       "chainId": "bitcoin",
-      "transferFeeUSD": 0.0704013,
+      "transferFeeUSD": 0.07010097,
       "method": "1 sat/vB (mempool.space halfHourFee) x 141 vB"
     }
   },
@@ -145,19 +145,19 @@
         "offRampLabel": "Bitso",
         "asset": "USDC",
         "chain": "solana",
-        "transferFeeUSD": 0.00030960000000000004,
+        "transferFeeUSD": 0.0003079,
         "options": [
           {
             "chain": "solana",
-            "transferFeeUSD": 0.00030960000000000004
+            "transferFeeUSD": 0.0003079
           },
           {
             "chain": "base",
-            "transferFeeUSD": 0.0005568018905694147
+            "transferFeeUSD": 0.0005254497895685375
           },
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [],
@@ -168,21 +168,21 @@
         "offRampLabel": "Bitso",
         "asset": "USDT",
         "chain": "polygon",
-        "transferFeeUSD": 0.00104155265175,
+        "transferFeeUSD": 0.001023933625,
         "options": [
           {
             "chain": "polygon",
-            "transferFeeUSD": 0.00104155265175
+            "transferFeeUSD": 0.001023933625
           },
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [
           {
             "chain": "tron",
-            "transferFeeUSD": 0.914992,
+            "transferFeeUSD": 0.914784,
             "reason": "Coinbase cannot send USDT on tron"
           }
         ],
@@ -195,19 +195,19 @@
         "offRampLabel": "Bitso",
         "asset": "USDC",
         "chain": "solana",
-        "transferFeeUSD": 0.00030960000000000004,
+        "transferFeeUSD": 0.0003079,
         "options": [
           {
             "chain": "solana",
-            "transferFeeUSD": 0.00030960000000000004
+            "transferFeeUSD": 0.0003079
           },
           {
             "chain": "base",
-            "transferFeeUSD": 0.0005568018905694147
+            "transferFeeUSD": 0.0005254497895685375
           },
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [],
@@ -218,21 +218,21 @@
         "offRampLabel": "Bitso",
         "asset": "USDT",
         "chain": "polygon",
-        "transferFeeUSD": 0.00104155265175,
+        "transferFeeUSD": 0.001023933625,
         "options": [
           {
             "chain": "polygon",
-            "transferFeeUSD": 0.00104155265175
+            "transferFeeUSD": 0.001023933625
           },
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [
           {
             "chain": "tron",
-            "transferFeeUSD": 0.914992,
+            "transferFeeUSD": 0.914784,
             "reason": "Coinbase cannot send USDT on tron"
           }
         ],
@@ -245,19 +245,19 @@
         "offRampLabel": "Mercado Bitcoin",
         "asset": "USDC",
         "chain": "solana",
-        "transferFeeUSD": 0.00030960000000000004,
+        "transferFeeUSD": 0.0003079,
         "options": [
           {
             "chain": "solana",
-            "transferFeeUSD": 0.00030960000000000004
+            "transferFeeUSD": 0.0003079
           },
           {
             "chain": "polygon",
-            "transferFeeUSD": 0.00104155265175
+            "transferFeeUSD": 0.001023933625
           },
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [],
@@ -268,26 +268,26 @@
         "offRampLabel": "Mercado Bitcoin",
         "asset": "USDT",
         "chain": "polygon",
-        "transferFeeUSD": 0.00104155265175,
+        "transferFeeUSD": 0.001023933625,
         "options": [
           {
             "chain": "polygon",
-            "transferFeeUSD": 0.00104155265175
+            "transferFeeUSD": 0.001023933625
           },
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [
           {
             "chain": "solana",
-            "transferFeeUSD": 0.00030960000000000004,
+            "transferFeeUSD": 0.0003079,
             "reason": "Coinbase cannot send USDT on solana"
           },
           {
             "chain": "tron",
-            "transferFeeUSD": 0.914992,
+            "transferFeeUSD": 0.914784,
             "reason": "Coinbase cannot send USDT on tron"
           }
         ],
@@ -300,27 +300,27 @@
         "offRampLabel": "Coins.ph",
         "asset": "USDC",
         "chain": "solana",
-        "transferFeeUSD": 0.00030960000000000004,
+        "transferFeeUSD": 0.0003079,
         "options": [
           {
             "chain": "solana",
-            "transferFeeUSD": 0.00030960000000000004
+            "transferFeeUSD": 0.0003079
           },
           {
             "chain": "base",
-            "transferFeeUSD": 0.0005568018905694147
+            "transferFeeUSD": 0.0005254497895685375
           },
           {
             "chain": "polygon",
-            "transferFeeUSD": 0.00104155265175
+            "transferFeeUSD": 0.001023933625
           },
           {
             "chain": "arbitrum",
-            "transferFeeUSD": 0.0020794898558082003
+            "transferFeeUSD": 0.002073898681125
           },
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           },
           {
             "chain": "tempo",
@@ -342,15 +342,15 @@
         "offRampLabel": "Coins.ph",
         "asset": "USDT",
         "chain": "polygon",
-        "transferFeeUSD": 0.00104155265175,
+        "transferFeeUSD": 0.001023933625,
         "options": [
           {
             "chain": "polygon",
-            "transferFeeUSD": 0.00104155265175
+            "transferFeeUSD": 0.001023933625
           },
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           },
           {
             "chain": "tempo",
@@ -361,17 +361,17 @@
         "unreachable": [
           {
             "chain": "tron",
-            "transferFeeUSD": 0.914992,
+            "transferFeeUSD": 0.914784,
             "reason": "Coinbase cannot send USDT on tron"
           },
           {
             "chain": "arbitrum",
-            "transferFeeUSD": 0.0020794898558082003,
+            "transferFeeUSD": 0.002073898681125,
             "reason": "Coinbase cannot send USDT on arbitrum"
           },
           {
             "chain": "solana",
-            "transferFeeUSD": 0.00030960000000000004,
+            "transferFeeUSD": 0.0003079,
             "reason": "Coinbase cannot send USDT on solana"
           },
           {
@@ -394,23 +394,23 @@
         "offRampLabel": "Indodax",
         "asset": "USDC",
         "chain": "solana",
-        "transferFeeUSD": 0.00030960000000000004,
+        "transferFeeUSD": 0.0003079,
         "options": [
           {
             "chain": "solana",
-            "transferFeeUSD": 0.00030960000000000004
+            "transferFeeUSD": 0.0003079
           },
           {
             "chain": "base",
-            "transferFeeUSD": 0.0005568018905694147
+            "transferFeeUSD": 0.0005254497895685375
           },
           {
             "chain": "polygon",
-            "transferFeeUSD": 0.00104155265175
+            "transferFeeUSD": 0.001023933625
           },
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [
@@ -427,21 +427,21 @@
         "offRampLabel": "Indodax",
         "asset": "USDT",
         "chain": "polygon",
-        "transferFeeUSD": 0.00104155265175,
+        "transferFeeUSD": 0.001023933625,
         "options": [
           {
             "chain": "polygon",
-            "transferFeeUSD": 0.00104155265175
+            "transferFeeUSD": 0.001023933625
           },
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [
           {
             "chain": "tron",
-            "transferFeeUSD": 0.914992,
+            "transferFeeUSD": 0.914784,
             "reason": "Coinbase cannot send USDT on tron"
           },
           {
@@ -459,17 +459,17 @@
         "offRampLabel": "Luno",
         "asset": "USDT",
         "chain": "ethereum",
-        "transferFeeUSD": 0.00983262479196075,
+        "transferFeeUSD": 0.0082860999901875,
         "options": [
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [
           {
             "chain": "tron",
-            "transferFeeUSD": 0.914992,
+            "transferFeeUSD": 0.914784,
             "reason": "Coinbase cannot send USDT on tron"
           }
         ],
@@ -480,19 +480,19 @@
         "offRampLabel": "Quidax",
         "asset": "USDC",
         "chain": "solana",
-        "transferFeeUSD": 0.00030960000000000004,
+        "transferFeeUSD": 0.0003079,
         "options": [
           {
             "chain": "solana",
-            "transferFeeUSD": 0.00030960000000000004
+            "transferFeeUSD": 0.0003079
           },
           {
             "chain": "polygon",
-            "transferFeeUSD": 0.00104155265175
+            "transferFeeUSD": 0.001023933625
           },
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [
@@ -503,7 +503,7 @@
           },
           {
             "chain": "tron",
-            "transferFeeUSD": 0.914992,
+            "transferFeeUSD": 0.914784,
             "reason": "Coinbase cannot send USDC on tron"
           }
         ],
@@ -516,11 +516,11 @@
         "offRampLabel": "CoinDCX",
         "asset": "USDC",
         "chain": "ethereum",
-        "transferFeeUSD": 0.00983262479196075,
+        "transferFeeUSD": 0.0082860999901875,
         "options": [
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [
@@ -537,17 +537,17 @@
         "offRampLabel": "CoinDCX",
         "asset": "USDT",
         "chain": "ethereum",
-        "transferFeeUSD": 0.00983262479196075,
+        "transferFeeUSD": 0.0082860999901875,
         "options": [
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [
           {
             "chain": "tron",
-            "transferFeeUSD": 0.914992,
+            "transferFeeUSD": 0.914784,
             "reason": "Coinbase cannot send USDT on tron"
           },
           {
@@ -565,15 +565,15 @@
         "offRampLabel": "BtcTurk",
         "asset": "USDC",
         "chain": "solana",
-        "transferFeeUSD": 0.00030960000000000004,
+        "transferFeeUSD": 0.0003079,
         "options": [
           {
             "chain": "solana",
-            "transferFeeUSD": 0.00030960000000000004
+            "transferFeeUSD": 0.0003079
           },
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [],
@@ -584,17 +584,17 @@
         "offRampLabel": "BtcTurk",
         "asset": "USDT",
         "chain": "ethereum",
-        "transferFeeUSD": 0.00983262479196075,
+        "transferFeeUSD": 0.0082860999901875,
         "options": [
           {
             "chain": "ethereum",
-            "transferFeeUSD": 0.00983262479196075
+            "transferFeeUSD": 0.0082860999901875
           }
         ],
         "unreachable": [
           {
             "chain": "tron",
-            "transferFeeUSD": 0.914992,
+            "transferFeeUSD": 0.914784,
             "reason": "Coinbase cannot send USDT on tron"
           },
           {
